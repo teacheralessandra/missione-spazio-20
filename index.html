@@ -1,0 +1,4912 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MISSIONE SPAZIO 20: ASTRO LEO E IL CODICE DEI CRISTALLI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #071447;
+      --bg-panel: rgba(9, 24, 78, 0.84);
+      --bg-panel-strong: rgba(11, 29, 92, 0.94);
+      --border-glow: rgba(86, 214, 255, 0.48);
+      --text-main: #ffffff;
+      --text-soft: #d9ecff;
+      --cyan: #18d8ff;
+      --cyan-dark: #0094c9;
+      --gold: #ffc933;
+      --gold-dark: #d98200;
+      --orange: #ff7a29;
+      --orange-dark: #c94c00;
+      --green: #1fd179;
+      --green-dark: #0f8a4b;
+      --violet: #9d6bff;
+      --violet-dark: #6334c9;
+      --coral: #ff5964;
+      --radius-lg: clamp(14px, 1.8vw, 24px);
+      --radius-md: clamp(10px, 1.2vw, 18px);
+      --shadow-card: 0 10px 30px rgba(3, 8, 35, 0.55);
+      --font-main: 'Lexend', 'Trebuchet MS', 'Verdana', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-main);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      background-color: var(--bg-deep);
+      line-height: 1.25;
+      touch-action: manipulation;
+    }
+
+    /* Full-screen cosmic background layer */
+    .app-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--bg-deep);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.4s ease;
+    }
+
+    .app-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 20, 72, 0.28) 0%, rgba(4, 11, 42, 0.68) 100%);
+    }
+
+    /* Animated subtle starlight */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff8c8;
+      box-shadow: 0 0 8px 2px rgba(255, 245, 175, 0.75);
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Main Application Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(6px, 1vh, 14px) clamp(8px, 1.5vw, 20px);
+      gap: clamp(6px, 0.9vh, 12px);
+      overflow: hidden;
+    }
+
+    /* Top Bar - Always Visible */
+    .top-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(6px, 1vw, 12px);
+      min-height: clamp(40px, 5.6vh, 54px);
+      z-index: 30;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.9vw, 12px);
+      min-width: 0;
+    }
+
+    .btn-home {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(6px, 0.8vh, 9px) clamp(10px, 1.2vw, 16px);
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(13, 35, 110, 0.9);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: clamp(0.7rem, 1.15vw, 0.92rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-home:hover { background: rgba(25, 58, 160, 0.95); transform: translateY(-1px); }
+    .btn-home:active { transform: scale(0.95); }
+
+    .stage-progress {
+      display: none;
+      align-items: center;
+      gap: clamp(5px, 0.7vw, 10px);
+      padding: clamp(5px, 0.7vh, 8px) clamp(9px, 1.2vw, 15px);
+      border-radius: 999px;
+      background: rgba(9, 25, 84, 0.88);
+      border: 2px solid rgba(255, 201, 51, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+    }
+
+    .stage-label {
+      font-size: clamp(0.68rem, 1.1vw, 0.92rem);
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .stage-label-short {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .stars-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(2px, 0.3vw, 4px);
+    }
+
+    .mini-star {
+      font-size: clamp(0.82rem, 1.3vw, 1.2rem);
+      filter: grayscale(1) opacity(0.35);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      line-height: 1;
+    }
+
+    .mini-star.earned {
+      filter: none;
+      transform: scale(1.16);
+    }
+
+    /* Independent Audio Controls (Top-Right) */
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 0.65vw, 8px);
+      flex-shrink: 0;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: clamp(6px, 0.8vh, 9px) clamp(8px, 1.1vw, 14px);
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      background: rgba(12, 34, 108, 0.9);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.64rem, 1.02vw, 0.86rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+    }
+
+    .audio-btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .audio-btn:active { transform: scale(0.95); }
+
+    .audio-btn.is-on {
+      background: linear-gradient(180deg, #1b56d6 0%, #103794 100%);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(24, 216, 255, 0.35);
+    }
+
+    .audio-btn.is-off {
+      background: rgba(18, 26, 62, 0.72);
+      border-color: rgba(255, 255, 255, 0.2);
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    /* Screen Container */
+    .screen {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ==================== START SCREEN ==================== */
+    #screen-menu {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2px, 0.8vh, 10px);
+    }
+
+    .menu-card {
+      width: min(1060px, 100%);
+      max-height: 100%;
+      background: var(--bg-panel-strong);
+      border: 3px solid rgba(90, 220, 255, 0.62);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card), 0 0 40px rgba(24, 216, 255, 0.2);
+      padding: clamp(10px, 1.8vh, 22px) clamp(12px, 2.2vw, 30px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 1.4vh, 16px);
+      backdrop-filter: blur(8px);
+    }
+
+    .menu-hero {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(4px, 0.8vh, 10px);
+    }
+
+    .menu-mascot-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .menu-mascot-wrap:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-mascot-wrap:active {
+      transform: scale(0.93);
+    }
+
+    .menu-mascot-wrap.mascot-bounce {
+      animation: mascotTapBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mascotTapBounce {
+      0% { transform: scale(0.92); }
+      45% { transform: scale(1.1) translateY(-5px); }
+      75% { transform: scale(0.97) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .mascot-call-bubble {
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 14%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: clamp(4px, 0.6vh, 6px) clamp(9px, 1.1vw, 13px);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #091a52;
+      border: 2.5px solid var(--gold);
+      font-size: clamp(0.62rem, 0.95vw, 0.82rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 201, 51, 0.55);
+      animation: callBubblePulse 1.9s ease-in-out infinite;
+    }
+
+    .mascot-call-bubble::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 8px solid #ffffff;
+    }
+
+    @keyframes callBubblePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 201, 51, 0.45); }
+      50% { transform: scale(1.07); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 201, 51, 0.85); }
+    }
+
+    .menu-mascot {
+      width: clamp(66px, 11vh, 108px);
+      height: clamp(66px, 11vh, 108px);
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .menu-title-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(3px, 0.5vh, 6px);
+      text-align: center;
+    }
+
+    .menu-title {
+      font-size: clamp(1.12rem, 2.45vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.16;
+      color: var(--gold);
+      text-shadow: 0 4px 0 #8a4300, 0 8px 20px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    .menu-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(5px, 0.8vh, 9px);
+    }
+
+    .section-prompt {
+      font-size: clamp(0.74rem, 1.2vw, 1rem);
+      font-weight: 800;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .mode-btn.alert-pulse {
+      animation: pulseText 0.55s ease 2;
+      border-color: #ffe869;
+    }
+
+    .section-prompt.alert-pulse {
+      color: var(--gold);
+      animation: pulseText 0.6s ease 2;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* 3 Big Tactile Mode Buttons */
+    .mode-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.3vw, 16px);
+    }
+
+    .mode-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.7vh, 7px);
+      padding: clamp(9px, 1.5vh, 18px) clamp(8px, 1.1vw, 14px);
+      border-radius: var(--radius-md);
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-family: var(--font-main);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .mode-btn:active { transform: translateY(2px) scale(0.98); }
+
+    .mode-btn.mode-add {
+      background: linear-gradient(180deg, #1fd179 0%, #0d9451 100%);
+      box-shadow: 0 6px 0 #075930, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-btn.mode-sub {
+      background: linear-gradient(180deg, #ff8b2b 0%, #d95204 100%);
+      box-shadow: 0 6px 0 #8a3200, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-btn.mode-mix {
+      background: linear-gradient(180deg, #a36bff 0%, #6a33d4 100%);
+      box-shadow: 0 6px 0 #3f188c, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-btn.selected {
+      border-color: #ffe869;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 0 4px rgba(255, 232, 105, 0.45), 0 8px 0 rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .mode-btn.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      width: clamp(22px, 2.2vw, 30px);
+      height: clamp(22px, 2.2vw, 30px);
+      border-radius: 50%;
+      background: #ffe869;
+      color: #09184e;
+      font-weight: 800;
+      font-size: clamp(0.8rem, 1.2vw, 1rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: clamp(38px, 4.4vw, 58px);
+      height: clamp(38px, 4.4vw, 58px);
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      font-size: clamp(1.2rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .mode-name {
+      font-size: clamp(0.76rem, 1.3vw, 1.12rem);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Level Selector Row (Base vs Avanzato) */
+    .level-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 1.3vw, 16px);
+    }
+
+    .level-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1vw, 14px);
+      padding: clamp(8px, 1.2vh, 14px) clamp(10px, 1.4vw, 18px);
+      border-radius: var(--radius-md);
+      border: 3px solid rgba(112, 224, 255, 0.42);
+      background: rgba(6, 18, 60, 0.86);
+      color: var(--text-soft);
+      font-family: var(--font-main);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .level-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .level-btn:active { transform: translateY(1px); }
+
+    .level-btn.selected {
+      background: linear-gradient(180deg, rgba(24, 108, 224, 0.92) 0%, rgba(12, 54, 152, 0.95) 100%);
+      border-color: #ffe869;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 232, 105, 0.35), 0 6px 16px rgba(0, 0, 0, 0.38);
+    }
+
+    .level-icon {
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .level-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .level-title {
+      font-size: clamp(0.74rem, 1.2vw, 1.02rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .level-desc {
+      font-size: clamp(0.6rem, 0.92vw, 0.78rem);
+      font-weight: 600;
+      color: #cbe6ff;
+    }
+
+    /* Range Selector + Actions Row */
+    .menu-controls-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 1.4vw, 16px);
+      padding-top: clamp(5px, 0.8vh, 10px);
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .range-group {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.8vw, 10px);
+      flex-wrap: wrap;
+    }
+
+    .range-label {
+      font-size: clamp(0.72rem, 1.1vw, 0.92rem);
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .range-pill-group {
+      display: inline-flex;
+      background: rgba(6, 17, 56, 0.85);
+      border: 2px solid rgba(86, 214, 255, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .range-btn {
+      padding: clamp(6px, 1vh, 10px) clamp(11px, 1.5vw, 18px);
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--font-main);
+      font-size: clamp(0.72rem, 1.12vw, 0.94rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    }
+
+    .range-btn.selected {
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+      color: #041338;
+      box-shadow: 0 3px 10px rgba(24, 216, 255, 0.45);
+    }
+
+    .menu-action-btns {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.2vw, 14px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-welcome-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: clamp(9px, 1.3vh, 13px) clamp(12px, 1.6vw, 20px);
+      border-radius: 999px;
+      border: 3px solid var(--cyan);
+      background: rgba(11, 38, 120, 0.92);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.78rem, 1.2vw, 1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #07216b;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-welcome-audio:hover { background: #1449d4; transform: translateY(-2px); }
+    .btn-welcome-audio:active { transform: translateY(2px); }
+
+    .btn-start-mission {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: clamp(10px, 1.5vh, 15px) clamp(18px, 2.6vw, 34px);
+      border-radius: 999px;
+      border: 3px solid #fff099;
+      background: linear-gradient(180deg, #ffd84d 0%, #ff9900 100%);
+      color: #0b1847;
+      font-family: var(--font-main);
+      font-size: clamp(0.9rem, 1.55vw, 1.3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #a85400, 0 0 24px rgba(255, 201, 51, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-start-mission:hover:not(.locked) { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); }
+    .btn-start-mission:active:not(.locked) { transform: translateY(2px); }
+
+    .btn-start-mission.locked {
+      background: linear-gradient(180deg, #52628c 0%, #374366 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 5px 0 #1f2740;
+      cursor: pointer;
+    }
+
+    /* ==================== GAME SCREEN ==================== */
+    #screen-game {
+      display: none;
+    }
+
+    #screen-game.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: clamp(8px, 1.4vw, 18px);
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 3px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      padding: clamp(8px, 1.3vh, 16px) clamp(10px, 1.4vw, 18px);
+      gap: clamp(6px, 1vh, 12px);
+    }
+
+    /* Left Panel: Map + Mascot */
+    .panel-map {
+      justify-content: space-between;
+    }
+
+    .panel-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(24, 216, 255, 0.18);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      font-size: clamp(0.68rem, 1.08vw, 0.9rem);
+      font-weight: 800;
+    }
+
+    .panel-badge.phase-coding {
+      background: rgba(255, 201, 51, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .map-stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* 5x4 Space Grid */
+    .space-grid-sizer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .space-grid-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: min(100%, calc(100% * 1.25));
+      aspect-ratio: 5 / 4;
+      max-height: 100%;
+      border-radius: var(--radius-md);
+      border: 3px solid rgba(112, 224, 255, 0.65);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 28px rgba(4, 12, 48, 0.72), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .space-grid {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      background: rgba(5, 16, 62, 0.32);
+    }
+
+    .grid-cell {
+      position: relative;
+      border: 1px solid rgba(155, 225, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    .grid-cell.visited {
+      background: rgba(31, 209, 121, 0.16);
+    }
+
+    .grid-cell.visited::after {
+      content: "";
+      width: 24%;
+      height: 24%;
+      border-radius: 50%;
+      background: rgba(31, 209, 121, 0.75);
+      box-shadow: 0 0 10px rgba(31, 209, 121, 0.85);
+    }
+
+    .grid-cell.target-cell {
+      background: radial-gradient(circle, rgba(24, 216, 255, 0.42) 0%, rgba(24, 216, 255, 0.08) 72%);
+      box-shadow: inset 0 0 0 3px rgba(255, 232, 105, 0.92);
+      animation: targetPulse 1.5s ease-in-out infinite;
+    }
+
+    .grid-cell.hint-cell {
+      background: radial-gradient(circle, rgba(255, 201, 51, 0.35) 0%, rgba(255, 201, 51, 0.06) 72%);
+      box-shadow: inset 0 0 0 2px dashed rgba(255, 217, 77, 0.85);
+    }
+
+    @keyframes targetPulse {
+      0%, 100% { box-shadow: inset 0 0 0 3px rgba(255, 232, 105, 0.95), inset 0 0 18px rgba(24, 216, 255, 0.45); }
+      50% { box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 26px rgba(255, 232, 105, 0.7); }
+    }
+
+    .cell-item {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .cell-item.asteroid-img {
+      width: 76%;
+      height: 76%;
+      animation: floatAsteroid 4.6s ease-in-out infinite;
+    }
+
+    .cell-item.station-img {
+      width: 90%;
+      height: 90%;
+      filter: drop-shadow(0 0 12px rgba(255, 217, 77, 0.75));
+    }
+
+    .cell-item.beacon-crystal {
+      width: 64%;
+      height: 64%;
+      animation: crystalBob 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(24, 216, 255, 0.95));
+    }
+
+    @keyframes floatAsteroid {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(3deg); }
+    }
+
+    @keyframes crystalBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.1); }
+    }
+
+    /* Moving Spaceship Actor */
+    .ship-actor {
+      position: absolute;
+      width: 20%;
+      height: 25%;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: left 0.42s cubic-bezier(0.34, 1.32, 0.64, 1), top 0.42s cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    .ship-actor.bump {
+      animation: shipBump 0.42s ease;
+    }
+
+    @keyframes shipBump {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-7px, -4px); }
+      55% { transform: translate(7px, 4px); }
+      80% { transform: translate(-4px, 0); }
+    }
+
+    .ship-rotator {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.36s cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    .ship-nose-beacon {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 11px solid #ffe869;
+      filter: drop-shadow(0 0 6px rgba(255, 232, 105, 0.95));
+      z-index: 3;
+    }
+
+    .ship-img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.65));
+      /* Base artwork nose points ~52deg clockwise from UP; -52deg aligns nose straight UP (NORD) */
+      transform: rotate(-52deg);
+    }
+
+    /* Mascot Dock at Bottom of Left Panel */
+    .mascot-dock {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.2vw, 14px);
+      background: rgba(6, 17, 58, 0.88);
+      border: 2px solid rgba(112, 224, 255, 0.55);
+      border-radius: var(--radius-md);
+      padding: clamp(6px, 0.9vh, 10px) clamp(8px, 1.2vw, 14px);
+      min-height: clamp(66px, 11vh, 106px);
+    }
+
+    .mascot-avatar-box {
+      width: clamp(58px, 8.8vh, 92px);
+      height: clamp(58px, 8.8vh, 92px);
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 216, 255, 0.26) 0%, rgba(10, 28, 92, 0.72) 78%);
+      border: 2px solid rgba(130, 232, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+    }
+
+    .mascot-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-avatar.pop {
+      animation: mascotPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mascotPop {
+      0% { transform: scale(0.85); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .speech-bubble {
+      position: relative;
+      flex: 1 1 auto;
+      background: #ffffff;
+      color: #091a52;
+      border-radius: 16px;
+      padding: clamp(7px, 1vh, 12px) clamp(10px, 1.3vw, 16px);
+      font-size: clamp(0.74rem, 1.2vw, 1rem);
+      font-weight: 800;
+      line-height: 1.28;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 11px solid #ffffff;
+    }
+
+    /* ==================== RIGHT PANEL: MATH & CODING ==================== */
+    .panel-work {
+      justify-content: space-between;
+    }
+
+    .phase-view {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.3vh, 16px);
+    }
+
+    .phase-view.active {
+      display: flex;
+    }
+
+    /* Math Operation Display */
+    .equation-card {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1.1vw, 14px);
+      background: rgba(5, 16, 56, 0.88);
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.8vh, 20px) clamp(10px, 1.5vw, 18px);
+      flex-wrap: nowrap;
+    }
+
+    .eq-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: clamp(44px, 5.4vw, 76px);
+      height: clamp(50px, 7.2vh, 78px);
+      padding: 0 clamp(6px, 0.9vw, 12px);
+      border-radius: 14px;
+      font-size: clamp(1.6rem, 3.6vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .eq-num-a {
+      background: rgba(24, 216, 255, 0.16);
+      border: 3px solid var(--cyan);
+      color: #8bf0ff;
+    }
+
+    .eq-num-b {
+      background: rgba(255, 201, 51, 0.16);
+      border: 3px solid var(--gold);
+      color: #ffe380;
+    }
+
+    .eq-op {
+      min-width: clamp(36px, 4.2vw, 58px);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .eq-op.op-add { color: #5dffac; }
+    .eq-op.op-sub { color: #ffab66; }
+
+    .eq-eq {
+      min-width: clamp(30px, 3.2vw, 44px);
+      color: var(--text-soft);
+    }
+
+    .eq-token.speaking {
+      transform: scale(1.14);
+      box-shadow: 0 0 22px rgba(255, 232, 105, 0.95);
+      background: rgba(255, 232, 105, 0.28);
+      color: #ffffff;
+    }
+
+    /* Drop Zone (?) */
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: clamp(56px, 6.6vw, 90px);
+      height: clamp(54px, 7.6vh, 84px);
+      padding: 0 10px;
+      border-radius: 16px;
+      border: 4px dashed var(--gold);
+      background: rgba(255, 201, 51, 0.14);
+      color: var(--gold);
+      font-size: clamp(1.75rem, 3.8vw, 3.2rem);
+      font-weight: 800;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .drop-zone.drag-over {
+      transform: scale(1.12);
+      background: rgba(255, 201, 51, 0.35);
+      border-style: solid;
+      border-color: #ffffff;
+      box-shadow: 0 0 26px rgba(255, 201, 51, 0.85);
+    }
+
+    .drop-zone.solved {
+      border-style: solid;
+      border-color: #7dffba;
+      background: linear-gradient(180deg, #1fd179 0%, #0f8a4b 100%);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(31, 209, 121, 0.7);
+      animation: mascotPop 0.45s ease;
+    }
+
+    .btn-listen-op {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: clamp(7px, 1vh, 11px) clamp(11px, 1.4vw, 18px);
+      border-radius: 999px;
+      border: 2px solid var(--cyan);
+      background: linear-gradient(180deg, #1752cf 0%, #0e338c 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.72rem, 1.15vw, 0.94rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #071b52;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .btn-listen-op:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn-listen-op:active { transform: translateY(2px); }
+
+    /* UDL Visual Concrete Support: Ten-Frames OR Advanced Mental Card */
+    .udl-support-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 0.9vh, 10px);
+      background: rgba(6, 18, 60, 0.78);
+      border: 2px solid rgba(112, 224, 255, 0.36);
+      border-radius: var(--radius-md);
+      padding: clamp(8px, 1.2vh, 14px);
+    }
+
+    .udl-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .udl-title {
+      font-size: clamp(0.68rem, 1.05vw, 0.88rem);
+      font-weight: 800;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-toggle-help {
+      padding: clamp(4px, 0.65vh, 7px) clamp(10px, 1.2vw, 14px);
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      background: rgba(18, 46, 134, 0.88);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.64rem, 0.98vw, 0.82rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+
+    .btn-toggle-help:hover { background: rgba(30, 72, 194, 0.95); }
+    .btn-toggle-help:active { transform: scale(0.96); }
+
+    .ten-frames-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 1.2vw, 14px);
+      align-items: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .ten-frames-area.hidden-help {
+      display: none;
+    }
+
+    .help-hidden-placeholder {
+      flex: 1 1 auto;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: rgba(217, 236, 255, 0.78);
+      font-size: clamp(0.76rem, 1.15vw, 0.96rem);
+      font-weight: 700;
+      padding: 8px;
+      border: 2px dashed rgba(112, 224, 255, 0.28);
+      border-radius: 12px;
+    }
+
+    .help-hidden-placeholder.visible {
+      display: flex;
+    }
+
+    /* Advanced Mental Calculation Card (replaces Ten-Frames completely) */
+    .mental-calc-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.3vh, 14px);
+      text-align: center;
+      padding: clamp(12px, 2vh, 24px) clamp(12px, 2vw, 24px);
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 35%, rgba(157, 107, 255, 0.28) 0%, rgba(7, 20, 72, 0.9) 85%);
+      border: 3px solid rgba(185, 148, 255, 0.72);
+      box-shadow: inset 0 0 28px rgba(157, 107, 255, 0.24);
+    }
+
+    .mental-calc-box.active {
+      display: flex;
+    }
+
+    .mental-calc-box.pulse-encourage {
+      animation: mentalPulse 0.7s ease;
+    }
+
+    @keyframes mentalPulse {
+      0%, 100% { transform: scale(1); border-color: rgba(185, 148, 255, 0.72); }
+      50% { transform: scale(1.03); border-color: var(--gold); box-shadow: 0 0 26px rgba(255, 201, 51, 0.55); }
+    }
+
+    .mental-icons {
+      font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .mental-title {
+      font-size: clamp(1rem, 2.1vw, 1.75rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .mental-sub {
+      font-size: clamp(0.74rem, 1.18vw, 0.98rem);
+      font-weight: 700;
+      color: var(--text-soft);
+      max-width: 34ch;
+    }
+
+    .ten-frame-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .ten-frame-caption {
+      font-size: clamp(0.6rem, 0.88vw, 0.76rem);
+      font-weight: 700;
+      color: rgba(217, 236, 255, 0.75);
+      text-align: center;
+    }
+
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(3px, 0.45vw, 6px);
+      padding: clamp(5px, 0.7vw, 8px);
+      background: rgba(11, 31, 98, 0.9);
+      border: 2px solid rgba(112, 224, 255, 0.55);
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .tf-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: rgba(5, 14, 48, 0.78);
+      border: 1.5px solid rgba(150, 215, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tf-slot.group-a {
+      border-color: rgba(24, 216, 255, 0.75);
+      background: rgba(24, 216, 255, 0.14);
+    }
+
+    .tf-slot.group-b {
+      border-color: rgba(255, 201, 51, 0.88);
+      background: rgba(255, 201, 51, 0.16);
+    }
+
+    .tf-slot.group-sub {
+      border-color: rgba(255, 89, 100, 0.8);
+      background: rgba(255, 89, 100, 0.14);
+    }
+
+    .tf-crystal {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      pointer-events: none;
+      transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .tf-slot.group-b .tf-crystal {
+      filter: hue-rotate(155deg) saturate(1.45) brightness(1.12) drop-shadow(0 0 6px rgba(255, 201, 51, 0.8));
+    }
+
+    .tf-slot.group-a .tf-crystal {
+      filter: drop-shadow(0 0 6px rgba(24, 216, 255, 0.8));
+    }
+
+    .tf-slot.group-sub .tf-crystal {
+      opacity: 0.34;
+      filter: grayscale(0.55);
+    }
+
+    .tf-slot.group-sub::before,
+    .tf-slot.group-sub::after {
+      content: "";
+      position: absolute;
+      width: 82%;
+      height: clamp(3px, 0.45vw, 5px);
+      background: #ff4757;
+      border-radius: 4px;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+      z-index: 3;
+    }
+
+    .tf-slot.group-sub::before { transform: rotate(45deg); }
+    .tf-slot.group-sub::after { transform: rotate(-45deg); }
+
+    .tf-slot.scaffold-glow {
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 232, 105, 0.95), inset 0 0 12px rgba(255, 232, 105, 0.55);
+      transform: scale(1.09);
+      z-index: 4;
+    }
+
+    .tf-slot.scaffold-glow .tf-crystal {
+      transform: scale(1.12);
+    }
+
+    .tf-count-badge {
+      position: absolute;
+      bottom: 1px;
+      right: 2px;
+      font-size: clamp(0.52rem, 0.8vw, 0.72rem);
+      font-weight: 800;
+      color: #fff6b8;
+      text-shadow: 0 1px 3px #000000;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 5;
+    }
+
+    .tf-slot.show-count .tf-count-badge {
+      opacity: 1;
+    }
+
+    /* Answer Choices (Tap OR Drag & Drop) */
+    .answers-hint {
+      flex: 0 0 auto;
+      text-align: center;
+      font-size: clamp(0.68rem, 1.05vw, 0.88rem);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .answers-grid {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.3vw, 16px);
+    }
+
+    .answer-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(56px, 9.2vh, 92px);
+      border-radius: var(--radius-md);
+      border: 4px solid #8df0ff;
+      background: linear-gradient(180deg, #1b65f2 0%, #0d3ba8 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(1.65rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 7px 0 #072063, 0 10px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.25s ease, background 0.2s ease;
+    }
+
+    .answer-btn:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.1); }
+    .answer-btn:active:not(:disabled) { cursor: grabbing; transform: translateY(2px); }
+
+    .answer-btn.dragging-origin {
+      opacity: 0.32;
+      transform: scale(0.95);
+    }
+
+    .answer-btn.wrong-used {
+      background: linear-gradient(180deg, #434d6e 0%, #2a314a 100%);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 4px 0 #181c2e;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .answer-btn.correct-picked {
+      background: linear-gradient(180deg, #1fd179 0%, #0d8f4e 100%);
+      border-color: #a8ffd2;
+      box-shadow: 0 7px 0 #07542d, 0 0 24px rgba(31, 209, 121, 0.7);
+    }
+
+    /* Floating Drag Ghost */
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(74px, 9vw, 114px);
+      height: clamp(64px, 8.5vh, 96px);
+      border-radius: 18px;
+      border: 4px solid #ffe869;
+      background: linear-gradient(180deg, #2778ff 0%, #1248c7 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 232, 105, 0.65);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* ==================== PHASE 2: CODING CONSOLE ==================== */
+    .solved-recap {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: clamp(6px, 0.9vh, 10px) 16px;
+      border-radius: 999px;
+      background: rgba(31, 209, 121, 0.2);
+      border: 2px solid var(--green);
+      color: #9effcc;
+      font-size: clamp(0.84rem, 1.45vw, 1.18rem);
+      font-weight: 800;
+      align-self: center;
+    }
+
+    .coding-instruction {
+      flex: 0 0 auto;
+      text-align: center;
+      background: rgba(6, 18, 60, 0.85);
+      border: 2px solid rgba(255, 201, 51, 0.55);
+      border-radius: var(--radius-md);
+      padding: clamp(8px, 1.3vh, 14px) 14px;
+    }
+
+    .coding-title {
+      font-size: clamp(0.95rem, 1.75vw, 1.42rem);
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .coding-sub {
+      margin-top: 3px;
+      font-size: clamp(0.74rem, 1.15vw, 0.96rem);
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Code Slots Area */
+    .slots-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.2vh, 14px);
+      background: rgba(5, 16, 56, 0.78);
+      border: 2px solid rgba(112, 224, 255, 0.36);
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.6vh, 18px);
+    }
+
+    .slots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8vw, 22px);
+      width: 100%;
+    }
+
+    .slots-row.slots-compact {
+      gap: clamp(4px, 0.8vw, 10px);
+    }
+
+    .slots-row.slots-compact .code-slot {
+      width: clamp(58px, 8.2vw, 96px);
+      height: clamp(66px, 10vh, 102px);
+      border-radius: 15px;
+      border-width: 3px;
+    }
+
+    .slots-row.slots-compact .slot-arrow-icon svg {
+      width: clamp(24px, 3vw, 36px);
+      height: clamp(24px, 3vw, 36px);
+    }
+
+    .slots-row.slots-compact .slot-arrow-text {
+      font-size: clamp(0.52rem, 0.78vw, 0.7rem);
+    }
+
+    .slots-row.slots-compact .slot-empty-hint {
+      font-size: clamp(0.56rem, 0.82vw, 0.74rem);
+    }
+
+    .slots-row.slots-compact .slots-connector {
+      font-size: clamp(0.9rem, 1.4vw, 1.35rem);
+    }
+
+    /* 5-slot compact row for Advanced Level final stages */
+    .slots-row.slots-five {
+      gap: clamp(3px, 0.55vw, 8px);
+    }
+
+    .slots-row.slots-five .code-slot {
+      width: clamp(50px, 6.8vw, 84px);
+      height: clamp(60px, 9.2vh, 94px);
+      border-radius: 13px;
+      border-width: 3px;
+    }
+
+    .slots-row.slots-five .slot-arrow-icon svg {
+      width: clamp(20px, 2.5vw, 32px);
+      height: clamp(20px, 2.5vw, 32px);
+    }
+
+    .slots-row.slots-five .slot-arrow-text {
+      font-size: clamp(0.46rem, 0.68vw, 0.64rem);
+    }
+
+    .slots-row.slots-five .slot-empty-hint {
+      font-size: clamp(0.48rem, 0.7vw, 0.66rem);
+    }
+
+    .slots-row.slots-five .slots-connector {
+      font-size: clamp(0.76rem, 1.1vw, 1.15rem);
+    }
+
+    .stars-track.stars-ten .mini-star {
+      font-size: clamp(0.62rem, 1.05vw, 1.02rem);
+    }
+
+    .code-slot {
+      position: relative;
+      width: clamp(86px, 12vw, 136px);
+      height: clamp(86px, 12vh, 128px);
+      border-radius: 20px;
+      border: 4px dashed rgba(112, 224, 255, 0.62);
+      background: rgba(11, 31, 98, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .code-slot .slot-num {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: clamp(0.64rem, 0.95vw, 0.82rem);
+      font-weight: 800;
+      color: rgba(217, 236, 255, 0.65);
+    }
+
+    .code-slot.filled {
+      border-style: solid;
+      animation: mascotPop 0.28s ease;
+    }
+
+    /* Official CodyRoby Card Colors inside Code Slots */
+    .code-slot.slot-forward {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #14532d, 0 0 18px rgba(22, 163, 74, 0.45);
+    }
+
+    .code-slot.slot-right {
+      border-color: #fca5a5;
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #7f1d1d, 0 0 18px rgba(220, 38, 38, 0.45);
+    }
+
+    .code-slot.slot-left {
+      border-color: #fef08a;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 55%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #a16207, 0 0 18px rgba(234, 179, 8, 0.48);
+    }
+
+    .code-slot.filled .slot-num,
+    .code-slot.filled .slot-arrow-text {
+      color: #ffffff;
+      text-shadow:
+        -1.3px -1.3px 0 #111827,
+         1.3px -1.3px 0 #111827,
+        -1.3px  1.3px 0 #111827,
+         1.3px  1.3px 0 #111827,
+         0px    2px   3px rgba(0, 0, 0, 0.72);
+    }
+
+    .code-slot.executing {
+      border-color: #ffffff;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 4px #ffffff, 0 0 28px rgba(255, 255, 255, 0.9);
+      z-index: 4;
+    }
+
+    .slot-arrow-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .slot-arrow-icon svg {
+      width: clamp(34px, 4.5vw, 52px);
+      height: clamp(34px, 4.5vw, 52px);
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    }
+
+    .slot-arrow-text {
+      font-size: clamp(0.64rem, 0.95vw, 0.82rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .slot-empty-hint {
+      font-size: clamp(0.7rem, 1vw, 0.88rem);
+      font-weight: 700;
+      color: rgba(217, 236, 255, 0.55);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .slots-connector {
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    /* Arrow Control Buttons */
+    .arrows-grid {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.2vw, 14px);
+    }
+
+    .arrow-cmd-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: clamp(10px, 1.5vh, 16px) 6px;
+      border-radius: var(--radius-md);
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-family: var(--font-main);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .arrow-cmd-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+    .arrow-cmd-btn:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
+    .arrow-cmd-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Official CodyRoby Cards: SINISTRA = Gold/Yellow, AVANTI = Green, DESTRA = Red (white outlined text & arrows) */
+    .arrow-cmd-btn.cmd-left {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 55%, #f59e0b 100%);
+      border-color: #fef08a;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #a16207, 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .arrow-cmd-btn.cmd-up {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      border-color: #86efac;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #14532d, 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .arrow-cmd-btn.cmd-right {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      border-color: #fca5a5;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #7f1d1d, 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .cmd-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .cmd-icon svg {
+      width: clamp(34px, 4.4vw, 52px);
+      height: clamp(34px, 4.4vw, 52px);
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .cmd-label {
+      font-size: clamp(0.74rem, 1.18vw, 0.98rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow:
+        -1.5px -1.5px 0 #111827,
+         1.5px -1.5px 0 #111827,
+        -1.5px  1.5px 0 #111827,
+         1.5px  1.5px 0 #111827,
+         0px    2.5px 4px rgba(0, 0, 0, 0.72);
+    }
+
+    .cmd-sub {
+      font-size: clamp(0.56rem, 0.85vw, 0.74rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow:
+        -1.2px -1.2px 0 #111827,
+         1.2px -1.2px 0 #111827,
+        -1.2px  1.2px 0 #111827,
+         1.2px  1.2px 0 #111827,
+         0px    2px   3px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Execute / Reset Row */
+    .coding-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.2vw, 14px);
+    }
+
+    .btn-clear-code {
+      flex: 0 0 auto;
+      padding: clamp(11px, 1.6vh, 16px) clamp(12px, 1.6vw, 20px);
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.42);
+      background: rgba(20, 38, 102, 0.92);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.76rem, 1.18vw, 0.98rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #0a1747;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .btn-clear-code:hover:not(:disabled) { background: rgba(34, 62, 158, 0.96); }
+    .btn-clear-code:active:not(:disabled) { transform: translateY(2px); }
+    .btn-clear-code:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-run-code {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: clamp(12px, 1.7vh, 17px) 18px;
+      border-radius: 999px;
+      border: 3px solid #a8ffd2;
+      background: linear-gradient(180deg, #22db80 0%, #0e9651 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.92rem, 1.6vw, 1.32rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #07592f, 0 0 22px rgba(34, 219, 128, 0.45);
+      transition: transform 0.14s ease, filter 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-run-code:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-run-code:active:not(:disabled) { transform: translateY(2px); }
+
+    .btn-run-code:disabled {
+      background: linear-gradient(180deg, #4b5c85 0%, #313d5e 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.68);
+      box-shadow: 0 5px 0 #1c243d;
+      cursor: not-allowed;
+    }
+
+    /* ==================== VICTORY SCREEN ==================== */
+    #screen-victory {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(6px, 1.2vh, 16px);
+    }
+
+    .victory-card {
+      position: relative;
+      width: min(880px, 100%);
+      max-height: 100%;
+      background: var(--bg-panel-strong);
+      border: 4px solid var(--gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card), 0 0 50px rgba(255, 201, 51, 0.38);
+      padding: clamp(16px, 2.8vh, 34px) clamp(16px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8vh, 20px);
+      text-align: center;
+    }
+
+    .victory-mascot {
+      width: clamp(106px, 21vh, 200px);
+      height: clamp(106px, 21vh, 200px);
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+      animation: victoryBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes victoryBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    .victory-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(4px, 1vw, 12px);
+    }
+
+    .big-star {
+      font-size: clamp(1.55rem, 3.8vw, 3.1rem);
+      display: inline-block;
+      opacity: 0;
+      transform: scale(0.2) rotate(-25deg);
+      filter: drop-shadow(0 0 14px rgba(255, 217, 77, 0.9));
+    }
+
+    .big-star.show {
+      animation: starReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes starReveal {
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .victory-title {
+      font-size: clamp(1.4rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 4px 0 #8a4300;
+    }
+
+    .victory-msg {
+      font-size: clamp(0.86rem, 1.5vw, 1.24rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .victory-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.5vw, 18px);
+      margin-top: 4px;
+    }
+
+    .btn-victory-primary {
+      padding: clamp(12px, 1.7vh, 17px) clamp(20px, 2.8vw, 34px);
+      border-radius: 999px;
+      border: 3px solid #a8ffd2;
+      background: linear-gradient(180deg, #22db80 0%, #0e9651 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.9rem, 1.45vw, 1.22rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #07592f;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-victory-secondary {
+      padding: clamp(12px, 1.7vh, 17px) clamp(20px, 2.8vw, 34px);
+      border-radius: 999px;
+      border: 3px solid var(--cyan);
+      background: linear-gradient(180deg, #1b56d6 0%, #10338c 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: clamp(0.9rem, 1.45vw, 1.22rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #071b52;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-victory-primary:hover, .btn-victory-secondary:hover { transform: translateY(-2px); }
+    .btn-victory-primary:active, .btn-victory-secondary:active { transform: translateY(2px); }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* ==================== RESPONSIVE: PORTRAIT / SMARTPHONE ==================== */
+    @media (max-width: 820px), (max-aspect-ratio: 10/11) {
+      .audio-btn .audio-text { display: none; }
+      .audio-btn { padding: 6px 8px; font-size: 0.86rem; }
+
+      .menu-card {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .menu-hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+      }
+
+      .menu-mascot {
+        width: clamp(56px, 9vh, 78px);
+        height: clamp(56px, 9vh, 78px);
+      }
+
+      .mode-btn {
+        padding: 8px 6px;
+        gap: 4px;
+      }
+
+      .level-btn {
+        padding: 7px 8px;
+        gap: 6px;
+      }
+
+      .level-icon {
+        font-size: 1.25rem;
+      }
+
+      .menu-controls-row {
+        justify-content: center;
+        gap: 8px;
+        padding-top: 6px;
+      }
+
+      #screen-game.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 0.94fr) minmax(0, 1.16fr);
+        gap: 6px;
+      }
+
+      .panel {
+        padding: 7px 9px;
+        gap: 5px;
+      }
+
+      .panel-map .panel-header {
+        display: none;
+      }
+
+      .panel-work .panel-header {
+        display: flex;
+        padding: 0 2px;
+      }
+
+      .panel-work .panel-badge {
+        font-size: 0.64rem;
+        padding: 3px 9px;
+      }
+
+      .btn-listen-op {
+        padding: 4px 10px;
+        font-size: 0.68rem;
+      }
+
+      .btn-home {
+        padding: 6px 9px;
+      }
+
+      .btn-home .btn-home-text {
+        display: none;
+      }
+
+      .stage-progress {
+        padding: 4px 8px;
+        gap: 4px;
+      }
+
+      .stage-label {
+        display: none;
+      }
+
+      .stage-label-short {
+        display: inline;
+      }
+
+      .stars-track {
+        gap: 1px;
+      }
+
+      .mini-star {
+        font-size: 0.72rem;
+      }
+
+      .stars-track.stars-ten .mini-star {
+        font-size: 0.58rem;
+      }
+
+      .mascot-dock {
+        min-height: 52px;
+        padding: 4px 8px;
+        gap: 8px;
+      }
+
+      .mascot-avatar-box {
+        width: 48px;
+        height: 48px;
+        padding: 3px;
+      }
+
+      .speech-bubble {
+        font-size: clamp(0.65rem, 2.4vw, 0.84rem);
+        padding: 5px 9px;
+      }
+
+      .equation-card {
+        padding: 7px 8px;
+        gap: 5px;
+      }
+
+      .eq-token {
+        min-width: clamp(34px, 10vw, 52px);
+        height: clamp(38px, 5.4vh, 52px);
+        font-size: clamp(1.25rem, 5.4vw, 1.95rem);
+      }
+
+      .drop-zone {
+        min-width: clamp(44px, 12vw, 64px);
+        height: clamp(42px, 5.8vh, 56px);
+        font-size: clamp(1.35rem, 5.6vw, 2.05rem);
+      }
+
+      .udl-support-box {
+        padding: 5px 7px;
+        gap: 4px;
+      }
+
+      .ten-frame-caption { display: none; }
+
+      .answers-hint {
+        font-size: clamp(0.6rem, 2.5vw, 0.82rem);
+      }
+
+      .answer-btn {
+        height: clamp(46px, 6.8vh, 62px);
+        font-size: clamp(1.35rem, 5.4vw, 1.95rem);
+      }
+
+      .code-slot {
+        width: clamp(66px, 20vw, 96px);
+        height: clamp(62px, 9.2vh, 86px);
+      }
+
+      .arrow-cmd-btn {
+        padding: 7px 4px;
+      }
+
+      .cmd-icon { font-size: clamp(1.25rem, 5vw, 1.75rem); }
+      .cmd-label { font-size: clamp(0.62rem, 2.4vw, 0.8rem); }
+
+      .btn-run-code, .btn-clear-code {
+        padding: 9px 12px;
+        font-size: clamp(0.75rem, 3vw, 0.95rem);
+      }
+    }
+
+    /* Short Landscape (Tablets / 720p LIM) fine-tuning */
+    @media (max-height: 740px) and (min-width: 821px) {
+      .app-shell { padding: 6px 12px; gap: 6px; }
+      .top-bar { min-height: 40px; }
+      .menu-card { padding: 10px 20px; gap: 9px; }
+      .menu-mascot { width: 84px; height: 84px; }
+      .menu-title { font-size: clamp(1.15rem, 2.4vw, 1.92rem); }
+      .mode-btn { padding: 8px 10px; gap: 4px; }
+      .mode-symbol { min-width: 40px; height: 40px; font-size: 1.4rem; }
+      .level-btn { padding: 7px 12px; }
+      .panel { padding: 8px 12px; gap: 6px; }
+      .mascot-dock { min-height: 60px; padding: 5px 10px; }
+      .mascot-avatar-box { width: 56px; height: 56px; }
+      .equation-card { padding: 8px 12px; }
+      .answer-btn { height: 56px; }
+      .code-slot { width: 86px; height: 82px; }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-bg" id="app-bg"></div>
+  <div class="stars-layer" id="stars-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button type="button" class="btn-home" id="btn-home" aria-label="TORNA AL MENU">
+          <span>🏠</span>
+          <span class="btn-home-text">MENU</span>
+        </button>
+
+        <div class="stage-progress" id="stage-progress" aria-live="polite">
+          <span class="stage-label" id="stage-label">TAPPA 1 DI 8</span>
+          <span class="stage-label-short" id="stage-label-short">1/8</span>
+          <div class="stars-track" id="stars-track">
+            <span class="mini-star" data-star="0">⭐</span>
+            <span class="mini-star" data-star="1">⭐</span>
+            <span class="mini-star" data-star="2">⭐</span>
+            <span class="mini-star" data-star="3">⭐</span>
+            <span class="mini-star" data-star="4">⭐</span>
+            <span class="mini-star" data-star="5">⭐</span>
+            <span class="mini-star" data-star="6">⭐</span>
+            <span class="mini-star" data-star="7">⭐</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Independent Audio Controls Always Visible -->
+      <div class="audio-controls" role="group" aria-label="CONTROLLI AUDIO">
+        <button type="button" class="audio-btn is-on" id="toggle-voice" aria-pressed="true" title="ATTIVA O DISATTIVA LA VOCE">
+          <span>🔊</span>
+          <span class="audio-text">VOCE</span>
+        </button>
+        <button type="button" class="audio-btn is-off" id="toggle-music" aria-pressed="false" title="ATTIVA O DISATTIVA LA MUSICA SPAZIALE">
+          <span>🎵</span>
+          <span class="audio-text">MUSICA</span>
+        </button>
+        <button type="button" class="audio-btn is-on" id="toggle-sfx" aria-pressed="true" title="ATTIVA O DISATTIVA GLI EFFETTI SONORI">
+          <span>✨</span>
+          <span class="audio-text">EFFETTI</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MENU ==================== -->
+    <main class="screen active" id="screen-menu">
+      <section class="menu-card" aria-labelledby="main-title">
+        <div class="menu-hero">
+          <div class="menu-title-block">
+            <h1 class="menu-title" id="main-title">MISSIONE SPAZIO 20: ASTRO LEO E IL CODICE DEI CRISTALLI</h1>
+          </div>
+          <button type="button" class="menu-mascot-wrap" id="menu-mascot-btn" aria-label="CLICCA ASTRO LEO PER ASCOLTARE IL BENVENUTO" title="CLICCA ASTRO LEO PER ASCOLTARE IL BENVENUTO">
+            <span class="mascot-call-bubble" id="mascot-call-bubble">CLICCAMI! 🔊</span>
+            <img class="menu-mascot" id="menu-mascot-img" alt="ASTRO LEO CHE SALUTA" />
+          </button>
+        </div>
+
+        <!-- 1. Scelta obbligatoria della sfida -->
+        <div class="menu-section">
+          <div class="mode-grid" role="radiogroup" aria-label="SCELTA DELLA SFIDA">
+            <button type="button" class="mode-btn mode-add" data-mode="add" aria-pressed="false">
+              <span class="mode-symbol">+</span>
+              <span class="mode-name">ADDIZIONI (+)</span>
+            </button>
+            <button type="button" class="mode-btn mode-sub" data-mode="sub" aria-pressed="false">
+              <span class="mode-symbol">−</span>
+              <span class="mode-name">SOTTRAZIONI (−)</span>
+            </button>
+            <button type="button" class="mode-btn mode-mix" data-mode="mix" aria-pressed="false">
+              <span class="mode-symbol">+ −</span>
+              <span class="mode-name">SFIDA MISTA (+ −)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Selettore Livello (Base vs Avanzato) -->
+        <div class="menu-section">
+          <p class="section-prompt">2. SCEGLI IL LIVELLO DI AIUTO:</p>
+          <div class="level-grid" role="radiogroup" aria-label="SELETTORE DI LIVELLO">
+            <button type="button" class="level-btn selected" data-level="base" aria-pressed="true">
+              <span class="level-icon">💎</span>
+              <span class="level-text-col">
+                <span class="level-title">LIVELLO BASE</span>
+                <span class="level-desc">CRISTALLI TEN-FRAMES • 5×4 • 8 TAPPE</span>
+              </span>
+            </button>
+            <button type="button" class="level-btn" data-level="advanced" aria-pressed="false">
+              <span class="level-icon">🧠✋</span>
+              <span class="level-text-col">
+                <span class="level-title">LIVELLO AVANZATO</span>
+                <span class="level-desc">CALCOLO MENTALE • 6×5 • 10 TAPPE</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Intervallo numerico + Azioni -->
+        <div class="menu-controls-row">
+          <div class="range-group">
+            <span class="range-label">3. NUMERI:</span>
+            <div class="range-pill-group" role="radiogroup" aria-label="INTERVALLO NUMERICO">
+              <button type="button" class="range-btn" data-range="10" aria-pressed="false">ENTRO IL 10</button>
+              <button type="button" class="range-btn selected" data-range="20" aria-pressed="true">ENTRO IL 20</button>
+            </div>
+          </div>
+
+          <div class="menu-action-btns">
+            <button type="button" class="btn-welcome-audio" id="btn-welcome-audio" aria-label="ASCOLTA BENVENUTO">
+              <span>🔊</span>
+              <span>BENVENUTO</span>
+            </button>
+            <button type="button" class="btn-start-mission locked" id="btn-start-mission">
+              <span>INIZIA MISSIONE</span>
+              <span>🚀</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 2: GAME ==================== -->
+    <main class="screen" id="screen-game">
+      <!-- LEFT PANEL: SPACE MAP (CODING) + ASTRO LEO -->
+      <section class="panel panel-map" aria-label="MAPPA SPAZIALE E MASCOTTE">
+        <div class="panel-header">
+          <span class="panel-badge" id="map-badge">🗺️ MAPPA SPAZIALE 5×4</span>
+          <span class="panel-badge" id="mode-range-badge">BASE • ENTRO IL 20</span>
+        </div>
+
+        <div class="map-stage-wrap">
+          <div class="space-grid-sizer" id="space-grid-sizer">
+            <div class="space-grid-frame" id="space-grid-frame">
+              <div class="space-grid" id="space-grid"></div>
+              <div class="ship-actor" id="ship-actor" aria-label="NAVETTA SPAZIALE">
+                <div class="ship-rotator" id="ship-rotator">
+                  <span class="ship-nose-beacon" aria-hidden="true"></span>
+                  <img class="ship-img" id="ship-img" alt="NAVETTA DI ASTRO LEO" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mascot-dock" aria-live="polite">
+          <div class="mascot-avatar-box">
+            <img class="mascot-avatar" id="game-mascot-img" alt="ASTRO LEO" />
+          </div>
+          <div class="speech-bubble" id="mascot-speech">
+            CIAO E BENVENUTI A BORDO! PREPARIAMOCI AL DECOLLO!
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: OPERATION (PHASE 1) & CODING (PHASE 2) -->
+      <section class="panel panel-work" aria-label="AREA OPERAZIONE E CODING">
+        <div class="panel-header">
+          <span class="panel-badge" id="work-phase-badge">💎 FASE 1 • CALCOLO DEI CRISTALLI</span>
+          <button type="button" class="btn-listen-op" id="btn-listen-op" aria-label="ASCOLTA OPERAZIONE">
+            <span>🔊</span>
+            <span>ASCOLTA</span>
+          </button>
+        </div>
+
+        <!-- PHASE 1: MATH CALCULATION -->
+        <div class="phase-view active" id="phase-math">
+          <div class="equation-card" id="equation-card" aria-live="polite">
+            <span class="eq-token eq-num-a" id="eq-a">12</span>
+            <span class="eq-token eq-op op-add" id="eq-op">+</span>
+            <span class="eq-token eq-num-b" id="eq-b">4</span>
+            <span class="eq-token eq-eq" id="eq-eq">=</span>
+            <div class="drop-zone" id="drop-zone" aria-label="RISULTATO">?</div>
+          </div>
+
+          <!-- BASE LEVEL: TEN-FRAMES -->
+          <div class="udl-support-box" id="udl-support-box">
+            <div class="udl-bar">
+              <span class="udl-title">💎 CRISTALLI TEN-FRAMES (AIUTO VISIVO)</span>
+              <button type="button" class="btn-toggle-help" id="btn-toggle-help" aria-expanded="true">
+                👁️ NASCONDI AIUTO
+              </button>
+            </div>
+
+            <div class="ten-frames-area" id="ten-frames-area">
+              <div class="ten-frame-wrap">
+                <span class="ten-frame-caption">PRIMA DECINA (1–10)</span>
+                <div class="ten-frame" id="ten-frame-1"></div>
+              </div>
+              <div class="ten-frame-wrap">
+                <span class="ten-frame-caption">SECONDA DECINA (11–20)</span>
+                <div class="ten-frame" id="ten-frame-2"></div>
+              </div>
+            </div>
+
+            <div class="help-hidden-placeholder" id="help-hidden-placeholder">
+              AIUTO VISIVO NASCOSTO • PREMI "MOSTRA AIUTO" QUANDO VUOI CONTARE I CRISTALLI!
+            </div>
+          </div>
+
+          <!-- ADVANCED LEVEL: MENTAL CALCULATION / FINGERS -->
+          <div class="mental-calc-box" id="mental-calc-box" aria-live="polite">
+            <div class="mental-icons" aria-hidden="true">🧠 ✋</div>
+            <div class="mental-title">USA LA MENTE O LE DITA! 🧠✋</div>
+            <div class="mental-sub">LIVELLO AVANZATO • CALCOLA CON CALMA SENZA FRETTA E SCEGLI IL RISULTATO!</div>
+          </div>
+
+          <div class="answers-hint">TOCCA O TRASCINA IL NUMERO GIUSTO NELLO&nbsp;SPAZIO&nbsp;?</div>
+          <div class="answers-grid" id="answers-grid" role="group" aria-label="SCELTE RISPOSTA"></div>
+        </div>
+
+        <!-- PHASE 2: DIRECTIONAL CODING -->
+        <div class="phase-view" id="phase-coding">
+          <div class="solved-recap" id="solved-recap">12 + 4 = 16 ✅</div>
+
+          <div class="coding-instruction">
+            <div class="coding-title">PROGRAMMA LA NAVETTA!</div>
+            <div class="coding-sub" id="coding-sub">SCEGLI 1 FRECCIA VERSO IL CRISTALLO LUMINOSO</div>
+          </div>
+
+          <div class="slots-panel">
+            <div class="slots-row" id="slots-row"></div>
+          </div>
+
+          <div class="arrows-grid" role="group" aria-label="COMANDI CODYROBY">
+            <button type="button" class="arrow-cmd-btn cmd-left" data-dir="left">
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M53 56 V34 A20 20 0 0 0 33 14 H30 V6 L10 21 L30 36 V28 H33 A6 6 0 0 1 39 34 V56 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="cmd-label">SINISTRA</span>
+              <span class="cmd-sub">GIRA 90°</span>
+            </button>
+            <button type="button" class="arrow-cmd-btn cmd-up" data-dir="forward">
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M32 6 L54 29 H41 V57 H23 V29 H10 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="cmd-label">AVANTI</span>
+              <span class="cmd-sub">1 PASSO</span>
+            </button>
+            <button type="button" class="arrow-cmd-btn cmd-right" data-dir="right">
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M11 56 V34 A20 20 0 0 1 31 14 H34 V6 L54 21 L34 36 V28 H31 A6 6 0 0 0 25 34 V56 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="cmd-label">DESTRA</span>
+              <span class="cmd-sub">GIRA 90°</span>
+            </button>
+          </div>
+
+          <div class="coding-actions">
+            <button type="button" class="btn-clear-code" id="btn-clear-code" disabled>
+              ↩️ CANCELLA
+            </button>
+            <button type="button" class="btn-run-code" id="btn-run-code" disabled>
+              <span>ESEGUI CODICE</span>
+              <span>▶️</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 3: VICTORY ==================== -->
+    <main class="screen" id="screen-victory">
+      <section class="victory-card" aria-labelledby="victory-title">
+        <img class="victory-mascot" id="victory-mascot-img" alt="ASTRO LEO ESULTA" />
+        <div class="victory-stars" id="victory-stars" aria-label="OTTO STELLE">
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+        </div>
+        <h2 class="victory-title" id="victory-title">MISSIONE COMPIUTA!</h2>
+        <p class="victory-msg" id="victory-msg">
+          FANTASTICO! HAI RAGGIUNTO LA STAZIONE LUNARE COMPLETANDO TUTTE E 8 LE TAPPE!
+        </p>
+        <div class="victory-buttons">
+          <button type="button" class="btn-victory-primary" id="btn-play-again">
+            🔄 GIOCA ANCORA
+          </button>
+          <button type="button" class="btn-victory-secondary" id="btn-change-mode">
+            🏠 CAMBIA MODALITÀ
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VOICE_PLAYBACK_RATE = 1.15;
+
+      function getTotalStages() {
+        return state.level === 'advanced' ? 10 : 8;
+      }
+
+      // Crisp inline SVG fallback for Astro Leo (only used if every local mascot file were ever missing)
+      const MASCOT_FALLBACK_SVG =
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#18d8ff" stroke-width="6"/>' +
+          '<rect x="26" y="34" width="68" height="48" rx="22" fill="#0d47a1"/>' +
+          '<circle cx="45" cy="56" r="7" fill="#ffffff"/><circle cx="75" cy="56" r="7" fill="#ffffff"/>' +
+          '<circle cx="46" cy="57" r="3.5" fill="#061447"/><circle cx="76" cy="57" r="3.5" fill="#061447"/>' +
+          '<path d="M48 70 Q60 80 72 70" fill="none" stroke="#ff8a65" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="60" cy="12" r="7" fill="#ff8c1a"/>' +
+          '</svg>'
+        );
+
+      /* ================================================================
+         1. SMART ASSET RESOLVER (supports .png/.mp3, .png.png/.mp3.mp3 & mascotte.png)
+      ================================================================ */
+      const assetState = {
+        imgExt: '.png.png',
+        audioExt: '.mp3.mp3',
+        bgGameUrl: 'assets/sfondo_gioco.png.png',
+        bgMenuUrl: 'assets/sfondo_gioco.png.png',
+        ready: false
+      };
+
+      function probeImage(url) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(url);
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+      }
+
+      function probeAudio(url) {
+        return new Promise((resolve) => {
+          const a = new Audio();
+          let settled = false;
+          const done = (val) => {
+            if (settled) return;
+            settled = true;
+            a.onloadedmetadata = null;
+            a.oncanplay = null;
+            a.onerror = null;
+            resolve(val);
+          };
+          a.preload = 'metadata';
+          a.onloadedmetadata = () => done(url);
+          a.oncanplay = () => done(url);
+          a.onerror = () => done(null);
+          a.src = url;
+          setTimeout(() => done(null), 1500);
+        });
+      }
+
+      function setImgWithFallback(imgEl, baseName, extraBaseNames = [], finalFallbackSrc = null) {
+        const primaryExt = assetState.imgExt;
+        const altExt = primaryExt === '.png' ? '.png.png' : '.png';
+
+        const candidates = [];
+        const names = [baseName, ...extraBaseNames];
+        names.forEach((n) => {
+          candidates.push(`assets/${n}${primaryExt}`);
+          candidates.push(`assets/${n}${altExt}`);
+        });
+        if (finalFallbackSrc) {
+          candidates.push(finalFallbackSrc);
+        }
+
+        // Deduplicate while preserving order
+        const queue = Array.from(new Set(candidates));
+        let idx = 0;
+
+        const loadNext = () => {
+          if (idx >= queue.length) return;
+          const url = queue[idx++];
+          imgEl.onerror = () => {
+            loadNext();
+          };
+          imgEl.onload = () => {
+            imgEl.onerror = null;
+            if (url.endsWith('.png.png')) assetState.imgExt = '.png.png';
+            else if (url.endsWith('.png')) assetState.imgExt = '.png';
+          };
+          imgEl.src = url;
+        };
+
+        loadNext();
+      }
+
+      function setMascotImage(imgEl, moodBaseName) {
+        setImgWithFallback(
+          imgEl,
+          moodBaseName,
+          ['mascotte_saluta', 'mascotte'],
+          MASCOT_FALLBACK_SVG
+        );
+      }
+
+      async function detectAssets() {
+        const dblGameBg = await probeImage('assets/sfondo_gioco.png.png');
+        if (dblGameBg) {
+          assetState.imgExt = '.png.png';
+          assetState.bgGameUrl = dblGameBg;
+        } else {
+          const stdGameBg = await probeImage('assets/sfondo_gioco.png');
+          if (stdGameBg) {
+            assetState.imgExt = '.png';
+            assetState.bgGameUrl = stdGameBg;
+          }
+        }
+
+        assetState.bgMenuUrl = assetState.bgGameUrl;
+
+        const dblAudio = await probeAudio('assets/0.mp3.mp3');
+        if (dblAudio) {
+          assetState.audioExt = '.mp3.mp3';
+        } else {
+          const stdAudio = await probeAudio('assets/0.mp3');
+          if (stdAudio) {
+            assetState.audioExt = '.mp3';
+          }
+        }
+
+        assetState.ready = true;
+        applyInitialAssets();
+        warmCoreVoiceCache();
+      }
+
+      /* ================================================================
+         2. AUDIO ENGINE: ZERO-DELAY VOICE QUEUE (playbackRate = 1.15) + MUSIC + SFX
+      ================================================================ */
+      const audioConfig = {
+        voice: true,
+        music: false,
+        sfx: true
+      };
+
+      const voicePreloadCache = new Map();
+      let activeVoiceAudio = null;
+      let voiceSequenceId = 0;
+
+      // Web Audio context for SFX + ambient space music
+      let audioCtx = null;
+      let musicGain = null;
+      let musicInterval = null;
+      let musicPadNodes = [];
+
+      function ensureAudioCtx() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function configureVoiceElement(audio) {
+        audio.defaultPlaybackRate = VOICE_PLAYBACK_RATE;
+        audio.playbackRate = VOICE_PLAYBACK_RATE;
+        if ('preservesPitch' in audio) audio.preservesPitch = true;
+        if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+        if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+      }
+
+      function createVoiceAudio(baseName, ext = assetState.audioExt) {
+        const audio = new Audio(`assets/${baseName}${ext}`);
+        audio.preload = 'auto';
+        configureVoiceElement(audio);
+        audio.addEventListener('loadedmetadata', () => configureVoiceElement(audio));
+        audio.addEventListener('playing', () => configureVoiceElement(audio));
+        return audio;
+      }
+
+      function warmCoreVoiceCache() {
+        const coreClips = [
+          'voce_benvenuto',
+          'voce_quanto_fa',
+          'voce_bravo',
+          'voce_riprova',
+          'voce_riprova_avanzato',
+          'voce_vittoria',
+          'piu',
+          'meno',
+          'uguale'
+        ];
+        for (let n = 0; n <= 20; n++) coreClips.push(String(n));
+
+        coreClips.forEach((name) => {
+          const a = createVoiceAudio(name, assetState.audioExt);
+          voicePreloadCache.set(name, a);
+        });
+      }
+
+      function stopVoice() {
+        voiceSequenceId++;
+        if (activeVoiceAudio) {
+          try {
+            activeVoiceAudio.onended = null;
+            activeVoiceAudio.onerror = null;
+            activeVoiceAudio.pause();
+            activeVoiceAudio.currentTime = 0;
+          } catch (_) {}
+          activeVoiceAudio = null;
+        }
+        clearEquationHighlights();
+      }
+
+      function playVoiceClip(baseName) {
+        stopVoice();
+        if (!audioConfig.voice) return;
+        const mySeqId = ++voiceSequenceId;
+
+        const attempt = (ext, allowRetry) => {
+          if (!audioConfig.voice || mySeqId !== voiceSequenceId) return;
+          const audio = createVoiceAudio(baseName, ext);
+          activeVoiceAudio = audio;
+
+          audio.onended = () => {
+            if (activeVoiceAudio === audio) activeVoiceAudio = null;
+          };
+
+          audio.onerror = () => {
+            if (allowRetry) {
+              const alt = ext === '.mp3' ? '.mp3.mp3' : '.mp3';
+              assetState.audioExt = alt;
+              attempt(alt, false);
+            } else if (activeVoiceAudio === audio) {
+              activeVoiceAudio = null;
+            }
+          };
+
+          configureVoiceElement(audio);
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              if (allowRetry && (!err || err.name !== 'NotAllowedError')) {
+                const alt = ext === '.mp3' ? '.mp3.mp3' : '.mp3';
+                assetState.audioExt = alt;
+                attempt(alt, false);
+              }
+            });
+          }
+        };
+
+        attempt(assetState.audioExt, true);
+      }
+
+      /* Zero-delay chained voice sequence for BOTH ENTRO IL 10 and ENTRO IL 20 */
+      function playOperationSequence(a, op, b) {
+        stopVoice();
+        if (!audioConfig.voice) return;
+        const mySeqId = ++voiceSequenceId;
+
+        const steps = [
+          { file: 'voce_quanto_fa', el: null },
+          { file: String(a), el: dom.eqA },
+          { file: op === '+' ? 'piu' : 'meno', el: dom.eqOp },
+          { file: String(b), el: dom.eqB },
+          { file: 'uguale', el: dom.eqEq }
+        ];
+
+        // Pre-instantiate every clip in the queue immediately so transitions are 0 ms
+        const prebuilt = steps.map((s) => ({
+          step: s,
+          audio: createVoiceAudio(s.file, assetState.audioExt)
+        }));
+
+        const playIndex = (index, useAltExt = false) => {
+          if (mySeqId !== voiceSequenceId || !audioConfig.voice) {
+            clearEquationHighlights();
+            return;
+          }
+          if (index >= prebuilt.length) {
+            clearEquationHighlights();
+            activeVoiceAudio = null;
+            return;
+          }
+
+          const item = prebuilt[index];
+          const ext = useAltExt
+            ? (assetState.audioExt === '.mp3' ? '.mp3.mp3' : '.mp3')
+            : assetState.audioExt;
+          const audio = useAltExt ? createVoiceAudio(item.step.file, ext) : item.audio;
+
+          activeVoiceAudio = audio;
+          clearEquationHighlights();
+          if (item.step.el) item.step.el.classList.add('speaking');
+
+          let advanced = false;
+          const advanceNow = () => {
+            if (advanced) return;
+            advanced = true;
+            audio.onended = null;
+            audio.onerror = null;
+            // Synchronous 0 ms jump to next file
+            playIndex(index + 1, false);
+          };
+
+          const retryOrAdvance = () => {
+            if (advanced) return;
+            if (!useAltExt) {
+              advanced = true;
+              audio.onended = null;
+              audio.onerror = null;
+              const alt = assetState.audioExt === '.mp3' ? '.mp3.mp3' : '.mp3';
+              assetState.audioExt = alt;
+              // Rebuild remaining clips with working extension
+              for (let k = index + 1; k < prebuilt.length; k++) {
+                prebuilt[k].audio = createVoiceAudio(prebuilt[k].step.file, alt);
+              }
+              playIndex(index, true);
+            } else {
+              advanceNow();
+            }
+          };
+
+          audio.onended = advanceNow;
+          audio.onerror = retryOrAdvance;
+
+          configureVoiceElement(audio);
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => {
+              if (mySeqId !== voiceSequenceId) return;
+              if (err && err.name === 'NotAllowedError') {
+                clearEquationHighlights();
+                return;
+              }
+              retryOrAdvance();
+            });
+          }
+        };
+
+        // Start immediately (0 ms delay)
+        playIndex(0, false);
+      }
+
+      function clearEquationHighlights() {
+        [dom.eqA, dom.eqOp, dom.eqB, dom.eqEq].forEach((el) => {
+          if (el) el.classList.remove('speaking');
+        });
+      }
+
+      /* Synthesized Gentle Space SFX */
+      function playSfx(type) {
+        if (!audioConfig.sfx) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const playTone = (freq, start, dur, wave = 'sine', vol = 0.14, endFreq = null) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, start);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+          }
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(vol, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.03);
+        };
+
+        if (type === 'click') {
+          playTone(540, now, 0.09, 'triangle', 0.11, 740);
+        } else if (type === 'select') {
+          playTone(440, now, 0.1, 'sine', 0.12, 660);
+        } else if (type === 'correct') {
+          playTone(523.25, now, 0.16, 'triangle', 0.14);
+          playTone(659.25, now + 0.1, 0.16, 'triangle', 0.14);
+          playTone(783.99, now + 0.2, 0.24, 'triangle', 0.16);
+          playTone(1046.5, now + 0.3, 0.36, 'sine', 0.16);
+        } else if (type === 'retry') {
+          playTone(330, now, 0.16, 'sine', 0.1, 260);
+        } else if (type === 'move') {
+          playTone(260, now, 0.22, 'sine', 0.1, 520);
+          playTone(390, now + 0.06, 0.2, 'triangle', 0.07, 680);
+        } else if (type === 'turn') {
+          playTone(460, now, 0.14, 'triangle', 0.09, 620);
+        } else if (type === 'bump') {
+          playTone(210, now, 0.18, 'triangle', 0.12, 140);
+        } else if (type === 'stageClear') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            playTone(f, now + i * 0.08, 0.26, 'triangle', 0.13);
+          });
+        } else if (type === 'victory') {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];
+          const times = [0, 0.12, 0.24, 0.38, 0.54, 0.66];
+          notes.forEach((f, i) => {
+            playTone(f, now + times[i], i === 5 ? 0.55 : 0.18, 'triangle', 0.15);
+          });
+        }
+      }
+
+      /* Dedicated Tone.js SFX for Phase 2 Coding (Error Boing/Buzz & Festive Crystal Sparkle) */
+      const toneSfx = {
+        initialized: false,
+        errorSynth: null,
+        sparkleSynth: null
+      };
+
+      function initToneSfx() {
+        if (toneSfx.initialized || typeof window.Tone === 'undefined') return;
+
+        // Soft, clearly audible space "boing/buzz" synth for coding errors
+        const errVol = new Tone.Volume(-6).toDestination();
+        toneSfx.errorSynth = new Tone.MonoSynth({
+          oscillator: { type: 'sawtooth' },
+          filter: { type: 'lowpass', frequency: 880, Q: 2.5 },
+          envelope: { attack: 0.012, decay: 0.16, sustain: 0.22, release: 0.18 },
+          filterEnvelope: { attack: 0.01, decay: 0.18, sustain: 0.25, baseFrequency: 320, octaves: 1.8 },
+          portamento: 0.035
+        }).connect(errVol);
+
+        // Festive sparkling chime synth for collecting a crystal
+        const sparkleVol = new Tone.Volume(-6).toDestination();
+        const sparkleDelay = new Tone.FeedbackDelay({
+          delayTime: '16n',
+          feedback: 0.22,
+          wet: 0.25
+        }).connect(sparkleVol);
+        toneSfx.sparkleSynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.006, decay: 0.22, sustain: 0.06, release: 0.36 }
+        }).connect(sparkleDelay);
+
+        toneSfx.initialized = true;
+      }
+
+      async function playCodingErrorTone() {
+        if (!audioConfig.sfx) return;
+        if (typeof window.Tone !== 'undefined') {
+          try {
+            await Tone.start();
+            initToneSfx();
+            const now = Tone.now();
+            // Two soft descending space "boing/buzz" notes
+            toneSfx.errorSynth.triggerAttackRelease('E4', 0.14, now, 0.85);
+            toneSfx.errorSynth.triggerAttackRelease('Bb3', 0.26, now + 0.16, 0.9);
+            return;
+          } catch (_) {}
+        }
+        // Offline Web Audio fallback
+        playSfx('bump');
+      }
+
+      async function playCrystalSparkleTone() {
+        if (!audioConfig.sfx) return;
+        if (typeof window.Tone !== 'undefined') {
+          try {
+            await Tone.start();
+            initToneSfx();
+            const now = Tone.now();
+            // Festive ascending sparkle arpeggio
+            const sparkleNotes = ['C5', 'E5', 'G5', 'C6', 'E6'];
+            sparkleNotes.forEach((n, i) => {
+              toneSfx.sparkleSynth.triggerAttackRelease(n, '16n', now + i * 0.065, 0.78);
+            });
+            toneSfx.sparkleSynth.triggerAttackRelease(['C6', 'E6', 'G6'], '8n', now + 0.34, 0.72);
+            return;
+          } catch (_) {}
+        }
+        // Offline Web Audio fallback
+        playSfx('stageClear');
+      }
+
+      /* Cheerful Playful Space Soundtrack via Tone.js (Master -18 dB) + Offline Web Audio Fallback */
+      const toneMusic = {
+        initialized: false,
+        playing: false,
+        masterVol: null,
+        melodySynth: null,
+        bassSynth: null,
+        arpSynth: null,
+        delay: null,
+        parts: []
+      };
+
+      function initToneSoundtrack() {
+        if (toneMusic.initialized || typeof window.Tone === 'undefined') return;
+
+        // Master volume set softly at -18 dB so Astro Leo's voice is always loud and clear
+        toneMusic.masterVol = new Tone.Volume(-18).toDestination();
+        toneMusic.delay = new Tone.FeedbackDelay({
+          delayTime: '8n.',
+          feedback: 0.16,
+          wet: 0.18
+        }).connect(toneMusic.masterVol);
+
+        // 1. Lead: Playful Space Marimba / Cosmic Bells
+        toneMusic.melodySynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: {
+            attack: 0.008,
+            decay: 0.24,
+            sustain: 0.08,
+            release: 0.32
+          }
+        }).connect(toneMusic.delay);
+        toneMusic.melodySynth.volume.value = 0;
+
+        // 2. Bouncy Rhythmic Bass (warm rounded pulse)
+        toneMusic.bassSynth = new Tone.Synth({
+          oscillator: { type: 'triangle' },
+          envelope: {
+            attack: 0.01,
+            decay: 0.22,
+            sustain: 0.14,
+            release: 0.16
+          }
+        }).connect(toneMusic.masterVol);
+        toneMusic.bassSynth.volume.value = -5;
+
+        // 3. Sparkling Star Arpeggios (crystalline sine chimes)
+        toneMusic.arpSynth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: {
+            attack: 0.005,
+            decay: 0.14,
+            sustain: 0.02,
+            release: 0.2
+          }
+        }).connect(toneMusic.delay);
+        toneMusic.arpSynth.volume.value = -9;
+
+        // 8-bar cheerful major melody (C -> G -> Am -> F/G -> C -> F -> G -> C)
+        const melodyEvents = [
+          // Bar 0 (C major)
+          ['0:0:0', 'E5', '8n'], ['0:0:2', 'G5', '8n'], ['0:1:0', 'C6', '4n'],
+          ['0:2:0', 'G5', '8n'], ['0:2:2', 'A5', '8n'], ['0:3:0', 'G5', '4n'],
+          // Bar 1 (G major)
+          ['1:0:0', 'F5', '8n'], ['1:0:2', 'E5', '8n'], ['1:1:0', 'D5', '4n'],
+          ['1:2:0', 'G5', '8n'], ['1:2:2', 'F5', '8n'], ['1:3:0', 'D5', '4n'],
+          // Bar 2 (A minor)
+          ['2:0:0', 'E5', '8n'], ['2:0:2', 'G5', '8n'], ['2:1:0', 'A5', '4n'],
+          ['2:2:0', 'C6', '8n'], ['2:2:2', 'B5', '8n'], ['2:3:0', 'A5', '4n'],
+          // Bar 3 (F -> G)
+          ['3:0:0', 'A5', '8n'], ['3:0:2', 'G5', '8n'], ['3:1:0', 'F5', '8n'], ['3:1:2', 'E5', '8n'],
+          ['3:2:0', 'D5', '2n'],
+          // Bar 4 (C major lift)
+          ['4:0:0', 'E5', '8n'], ['4:0:2', 'G5', '8n'], ['4:1:0', 'C6', '4n'],
+          ['4:2:0', 'D6', '8n'], ['4:2:2', 'C6', '8n'], ['4:3:0', 'G5', '4n'],
+          // Bar 5 (F major)
+          ['5:0:0', 'A5', '8n'], ['5:0:2', 'C6', '8n'], ['5:1:0', 'A5', '4n'],
+          ['5:2:0', 'G5', '8n'], ['5:2:2', 'F5', '8n'], ['5:3:0', 'E5', '4n'],
+          // Bar 6 (G major climb)
+          ['6:0:0', 'D5', '8n'], ['6:0:2', 'E5', '8n'], ['6:1:0', 'F5', '8n'], ['6:1:2', 'G5', '8n'],
+          ['6:2:0', 'A5', '8n'], ['6:2:2', 'B5', '8n'], ['6:3:0', 'G5', '4n'],
+          // Bar 7 (C major joyful cadence)
+          ['7:0:0', 'C6', '8n'], ['7:0:2', 'G5', '8n'], ['7:1:0', 'E5', '8n'], ['7:1:2', 'G5', '8n'],
+          ['7:2:0', 'C6', '2n']
+        ];
+
+        const bassEvents = [
+          ['0:0:0', 'C3', '8n'], ['0:1:0', 'G2', '8n'], ['0:2:0', 'C3', '8n'], ['0:3:0', 'G2', '8n'],
+          ['1:0:0', 'G2', '8n'], ['1:1:0', 'D3', '8n'], ['1:2:0', 'G2', '8n'], ['1:3:0', 'D3', '8n'],
+          ['2:0:0', 'A2', '8n'], ['2:1:0', 'E3', '8n'], ['2:2:0', 'A2', '8n'], ['2:3:0', 'E3', '8n'],
+          ['3:0:0', 'F2', '8n'], ['3:1:0', 'C3', '8n'], ['3:2:0', 'G2', '8n'], ['3:3:0', 'G2', '8n'],
+          ['4:0:0', 'C3', '8n'], ['4:1:0', 'G2', '8n'], ['4:2:0', 'C3', '8n'], ['4:3:0', 'E3', '8n'],
+          ['5:0:0', 'F2', '8n'], ['5:1:0', 'C3', '8n'], ['5:2:0', 'F2', '8n'], ['5:3:0', 'C3', '8n'],
+          ['6:0:0', 'G2', '8n'], ['6:1:0', 'D3', '8n'], ['6:2:0', 'G2', '8n'], ['6:3:0', 'B2', '8n'],
+          ['7:0:0', 'C3', '8n'], ['7:1:0', 'G2', '8n'], ['7:2:0', 'C3', '4n']
+        ];
+
+        const arpChords = [
+          ['C5', 'E5', 'G5', 'C6'], // Bar 0: C
+          ['G4', 'B4', 'D5', 'G5'], // Bar 1: G
+          ['A4', 'C5', 'E5', 'A5'], // Bar 2: Am
+          ['F4', 'A4', 'C5', 'G5'], // Bar 3: F/G
+          ['C5', 'E5', 'G5', 'C6'], // Bar 4: C
+          ['F4', 'A4', 'C5', 'F5'], // Bar 5: F
+          ['G4', 'B4', 'D5', 'G5'], // Bar 6: G
+          ['C5', 'E5', 'G5', 'C6']  // Bar 7: C
+        ];
+
+        const arpEvents = [];
+        arpChords.forEach((chord, bar) => {
+          for (let beat = 0; beat < 4; beat++) {
+            arpEvents.push([`${bar}:${beat}:0`, chord[(beat * 2) % 4], '16n']);
+            arpEvents.push([`${bar}:${beat}:2`, chord[(beat * 2 + 1) % 4], '16n']);
+          }
+        });
+
+        const melodyPart = new Tone.Part((time, val) => {
+          toneMusic.melodySynth.triggerAttackRelease(val.note, val.dur, time, 0.78);
+        }, melodyEvents.map(([t, note, dur]) => ({ time: t, note, dur })));
+
+        const bassPart = new Tone.Part((time, val) => {
+          toneMusic.bassSynth.triggerAttackRelease(val.note, val.dur, time, 0.72);
+        }, bassEvents.map(([t, note, dur]) => ({ time: t, note, dur })));
+
+        const arpPart = new Tone.Part((time, val) => {
+          toneMusic.arpSynth.triggerAttackRelease(val.note, val.dur, time, 0.45);
+        }, arpEvents.map(([t, note, dur]) => ({ time: t, note, dur })));
+
+        [melodyPart, bassPart, arpPart].forEach((part) => {
+          part.loop = true;
+          part.loopEnd = '8m';
+        });
+
+        toneMusic.parts = [melodyPart, bassPart, arpPart];
+        Tone.Transport.bpm.value = 116;
+        toneMusic.initialized = true;
+      }
+
+      async function startSpaceMusic() {
+        // Primary engine: Tone.js cheerful space melody at -18 dB
+        if (typeof window.Tone !== 'undefined') {
+          try {
+            await Tone.start();
+            initToneSoundtrack();
+            if (!audioConfig.music) return;
+            Tone.Transport.stop();
+            Tone.Transport.position = 0;
+            toneMusic.parts.forEach((p) => {
+              p.stop();
+              p.start(0);
+            });
+            Tone.Transport.start('+0.04');
+            toneMusic.playing = true;
+            return;
+          } catch (_) {
+            // Fall through to offline Web Audio fallback if Tone fails
+          }
+        }
+
+        // Offline fallback (only if Tone.js CDN is unavailable)
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        stopSpaceMusic();
+
+        musicGain = ctx.createGain();
+        musicGain.gain.setValueAtTime(0.001, ctx.currentTime);
+        musicGain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.6);
+        musicGain.connect(ctx.destination);
+
+        const melodyFreqs = [659.25, 783.99, 1046.5, 783.99, 880.0, 783.99, 698.46, 587.33];
+        let stepIdx = 0;
+        musicInterval = setInterval(() => {
+          if (!audioConfig.music || !audioCtx || !musicGain) return;
+          const t = audioCtx.currentTime;
+          const freq = melodyFreqs[stepIdx % melodyFreqs.length];
+          stepIdx++;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.4, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(g);
+          g.connect(musicGain);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        }, 280);
+      }
+
+      function stopSpaceMusic() {
+        if (typeof window.Tone !== 'undefined' && toneMusic.initialized) {
+          try {
+            toneMusic.parts.forEach((p) => p.stop());
+            Tone.Transport.stop();
+            Tone.Transport.position = 0;
+            if (toneMusic.melodySynth) toneMusic.melodySynth.releaseAll();
+            toneMusic.playing = false;
+          } catch (_) {}
+        }
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+        musicPadNodes.forEach((osc) => {
+          try { osc.stop(); } catch (_) {}
+        });
+        musicPadNodes = [];
+        if (musicGain) {
+          try { musicGain.disconnect(); } catch (_) {}
+          musicGain = null;
+        }
+      }
+
+      function setMusicEnabled(enabled) {
+        audioConfig.music = Boolean(enabled);
+        dom.toggleMusic.classList.toggle('is-on', audioConfig.music);
+        dom.toggleMusic.classList.toggle('is-off', !audioConfig.music);
+        dom.toggleMusic.setAttribute('aria-pressed', String(audioConfig.music));
+        if (audioConfig.music) {
+          startSpaceMusic();
+        } else {
+          stopSpaceMusic();
+        }
+      }
+
+      /* ================================================================
+         3. CODYROBY EGOCENTRIC ENGINE & CURATED 5x4 MAPS (BASE 1-2 / ADVANCED 2-4)
+      ================================================================ */
+      // Headings: 0 = NORD (SU), 1 = EST (DESTRA), 2 = SUD (GIÙ), 3 = OVEST (SINISTRA)
+      const HEADINGS = [
+        { name: 'NORD', dc: 0, dr: -1 },
+        { name: 'EST', dc: 1, dr: 0 },
+        { name: 'SUD', dc: 0, dr: 1 },
+        { name: 'OVEST', dc: -1, dr: 0 }
+      ];
+
+      // LIVELLO BASE: 5×4 grid, 8 stages with 1 to 2 CodyRoby instructions each
+      const BASE_MAPS = [
+        {
+          // Base Map 1: 5x4, Start (0,3) facing EST (1) -> Station (3,0)
+          // Shortest CodyRoby lengths: 1, 1, 2, 2, 1, 2, 1, 2
+          cols: 5,
+          rows: 4,
+          start: { c: 0, r: 3, dir: 1 },
+          station: { c: 3, r: 0 },
+          asteroids: [
+            { c: 0, r: 2 },
+            { c: 3, r: 3 },
+            { c: 4, r: 3 },
+            { c: 1, r: 1 },
+            { c: 2, r: 0 },
+            { c: 3, r: 1 }
+          ],
+          stages: [
+            { target: { c: 1, r: 3 } },
+            { target: { c: 2, r: 3 } },
+            { target: { c: 2, r: 2 } },
+            { target: { c: 3, r: 2 } },
+            { target: { c: 4, r: 2 } },
+            { target: { c: 4, r: 1 } },
+            { target: { c: 4, r: 0 } },
+            { target: { c: 3, r: 0 } }
+          ]
+        },
+        {
+          // Base Map 2 (Mirrored): 5x4, Start (4,3) facing OVEST (3) -> Station (1,0)
+          // Shortest CodyRoby lengths: 1, 1, 2, 2, 1, 2, 1, 2
+          cols: 5,
+          rows: 4,
+          start: { c: 4, r: 3, dir: 3 },
+          station: { c: 1, r: 0 },
+          asteroids: [
+            { c: 4, r: 2 },
+            { c: 1, r: 3 },
+            { c: 0, r: 3 },
+            { c: 3, r: 1 },
+            { c: 2, r: 0 },
+            { c: 1, r: 1 }
+          ],
+          stages: [
+            { target: { c: 3, r: 3 } },
+            { target: { c: 2, r: 3 } },
+            { target: { c: 2, r: 2 } },
+            { target: { c: 1, r: 2 } },
+            { target: { c: 0, r: 2 } },
+            { target: { c: 0, r: 1 } },
+            { target: { c: 0, r: 0 } },
+            { target: { c: 1, r: 0 } }
+          ]
+        }
+      ];
+
+      // LIVELLO AVANZATO: 6×5 grid, 10 stages (Stages 1-5: 3-4 cmds, Stages 6-10: 4-5 cmds)
+      const ADVANCED_MAPS = [
+        {
+          // Advanced Map 1: 6x5, Start (0,4) facing NORD (0) -> Station (4,0)
+          // BFS-verified CodyRoby lengths: 3, 4, 4, 3, 3, 5, 5, 4, 4, 5
+          cols: 6,
+          rows: 5,
+          start: { c: 0, r: 4, dir: 0 },
+          station: { c: 4, r: 0 },
+          asteroids: [
+            { c: 0, r: 3 },
+            { c: 2, r: 2 },
+            { c: 3, r: 2 },
+            { c: 4, r: 2 },
+            { c: 1, r: 1 },
+            { c: 3, r: 0 },
+            { c: 3, r: 3 },
+            { c: 5, r: 0 }
+          ],
+          stages: [
+            { target: { c: 2, r: 4 } }, // 1: 3 cmds [R,F,F]
+            { target: { c: 1, r: 3 } }, // 2: 4 cmds [L,F,L,F]
+            { target: { c: 0, r: 2 } }, // 3: 4 cmds [R,F,L,F]
+            { target: { c: 0, r: 0 } }, // 4: 3 cmds [R,F,F]
+            { target: { c: 2, r: 0 } }, // 5: 3 cmds [R,F,F]
+            { target: { c: 4, r: 1 } }, // 6: 5 cmds [R,F,L,F,F]
+            { target: { c: 5, r: 4 } }, // 7: 5 cmds [F,R,F,F,F]
+            { target: { c: 4, r: 3 } }, // 8: 4 cmds [R,F,R,F]
+            { target: { c: 5, r: 2 } }, // 9: 4 cmds [R,F,L,F]
+            { target: { c: 4, r: 0 } }  // 10 (Stazione Lunare): 5 cmds [F,L,F,R,F]
+          ]
+        },
+        {
+          // Advanced Map 2 (Horizontal Mirror): 6x5, Start (5,4) facing NORD (0) -> Station (1,0)
+          // BFS-verified CodyRoby lengths: 3, 4, 4, 3, 3, 5, 5, 4, 4, 5
+          cols: 6,
+          rows: 5,
+          start: { c: 5, r: 4, dir: 0 },
+          station: { c: 1, r: 0 },
+          asteroids: [
+            { c: 5, r: 3 },
+            { c: 3, r: 2 },
+            { c: 2, r: 2 },
+            { c: 1, r: 2 },
+            { c: 4, r: 1 },
+            { c: 2, r: 0 },
+            { c: 2, r: 3 },
+            { c: 0, r: 0 }
+          ],
+          stages: [
+            { target: { c: 3, r: 4 } }, // 1: 3 cmds [L,F,F]
+            { target: { c: 4, r: 3 } }, // 2: 4 cmds [R,F,R,F]
+            { target: { c: 5, r: 2 } }, // 3: 4 cmds [L,F,R,F]
+            { target: { c: 5, r: 0 } }, // 4: 3 cmds [L,F,F]
+            { target: { c: 3, r: 0 } }, // 5: 3 cmds [L,F,F]
+            { target: { c: 1, r: 1 } }, // 6: 5 cmds [L,F,R,F,F]
+            { target: { c: 0, r: 4 } }, // 7: 5 cmds [F,L,F,F,F]
+            { target: { c: 1, r: 3 } }, // 8: 4 cmds [L,F,L,F]
+            { target: { c: 0, r: 2 } }, // 9: 4 cmds [L,F,R,F]
+            { target: { c: 1, r: 0 } }  // 10 (Stazione Lunare): 5 cmds [F,R,F,L,F]
+          ]
+        }
+      ];
+
+      /* Exact CodyRoby BFS Solver: computes shortest command sequence from (c, r, dir) to target */
+      function solveCodyRoby(startC, startR, startDir, targetC, targetR, asteroids, cols = 5, rows = 4) {
+        const isBlocked = (c, r) =>
+          c < 0 || c >= cols || r < 0 || r >= rows || asteroids.some((a) => a.c === c && a.r === r);
+
+        const queue = [{ c: startC, r: startR, dir: startDir, cmds: [], path: [] }];
+        const visited = new Set([`${startC},${startR},${startDir}`]);
+
+        while (queue.length > 0) {
+          const cur = queue.shift();
+          if (cur.c === targetC && cur.r === targetR && cur.cmds.length > 0) {
+            return { steps: cur.cmds.length, commands: cur.cmds, hintPath: cur.path, endDir: cur.dir };
+          }
+
+          // 1. AVANTI (forward)
+          const h = HEADINGS[cur.dir];
+          const nc = cur.c + h.dc;
+          const nr = cur.r + h.dr;
+          if (!isBlocked(nc, nr)) {
+            const k = `${nc},${nr},${cur.dir}`;
+            if (!visited.has(k)) {
+              visited.add(k);
+              queue.push({
+                c: nc,
+                r: nr,
+                dir: cur.dir,
+                cmds: [...cur.cmds, 'forward'],
+                path: [...cur.path, { c: nc, r: nr }]
+              });
+            }
+          }
+
+          // 2. SINISTRA (rotate 90° counterclockwise in place)
+          const leftDir = (cur.dir + 3) % 4;
+          const kl = `${cur.c},${cur.r},${leftDir}`;
+          if (!visited.has(kl)) {
+            visited.add(kl);
+            queue.push({
+              c: cur.c,
+              r: cur.r,
+              dir: leftDir,
+              cmds: [...cur.cmds, 'left'],
+              path: cur.path
+            });
+          }
+
+          // 3. DESTRA (rotate 90° clockwise in place)
+          const rightDir = (cur.dir + 1) % 4;
+          const kr = `${cur.c},${cur.r},${rightDir}`;
+          if (!visited.has(kr)) {
+            visited.add(kr);
+            queue.push({
+              c: cur.c,
+              r: cur.r,
+              dir: rightDir,
+              cmds: [...cur.cmds, 'right'],
+              path: cur.path
+            });
+          }
+        }
+
+        return null;
+      }
+
+      /* Full BFS Map: shortest CodyRoby distance & all shortest-path arrival headings to every reachable cell */
+      function bfsAllReachable(startC, startR, startDir, asteroids, cols, rows) {
+        const isBlocked = (c, r) =>
+          c < 0 || c >= cols || r < 0 || r >= rows || asteroids.some((a) => a.c === c && a.r === r);
+
+        const queue = [{ c: startC, r: startR, dir: startDir, cmds: [], path: [] }];
+        const bestStateDist = new Map([[`${startC},${startR},${startDir}`, 0]]);
+        const cellResults = new Map();
+
+        while (queue.length > 0) {
+          const cur = queue.shift();
+          const dist = cur.cmds.length;
+
+          if (dist > 0 && !(cur.c === startC && cur.r === startR)) {
+            const cellKey = `${cur.c},${cur.r}`;
+            const existing = cellResults.get(cellKey);
+            if (!existing) {
+              cellResults.set(cellKey, {
+                c: cur.c,
+                r: cur.r,
+                steps: dist,
+                commands: cur.cmds,
+                hintPath: cur.path,
+                arrivalDirs: new Set([cur.dir])
+              });
+            } else if (dist === existing.steps) {
+              existing.arrivalDirs.add(cur.dir);
+            }
+          }
+
+          // 1. AVANTI (forward)
+          const h = HEADINGS[cur.dir];
+          const nc = cur.c + h.dc;
+          const nr = cur.r + h.dr;
+          if (!isBlocked(nc, nr)) {
+            const k = `${nc},${nr},${cur.dir}`;
+            if (!bestStateDist.has(k)) {
+              bestStateDist.set(k, dist + 1);
+              queue.push({
+                c: nc,
+                r: nr,
+                dir: cur.dir,
+                cmds: [...cur.cmds, 'forward'],
+                path: [...cur.path, { c: nc, r: nr }]
+              });
+            }
+          }
+
+          // 2. SINISTRA (90° counterclockwise)
+          const leftDir = (cur.dir + 3) % 4;
+          const kl = `${cur.c},${cur.r},${leftDir}`;
+          if (!bestStateDist.has(kl)) {
+            bestStateDist.set(kl, dist + 1);
+            queue.push({
+              c: cur.c,
+              r: cur.r,
+              dir: leftDir,
+              cmds: [...cur.cmds, 'left'],
+              path: cur.path
+            });
+          }
+
+          // 3. DESTRA (90° clockwise)
+          const rightDir = (cur.dir + 1) % 4;
+          const kr = `${cur.c},${cur.r},${rightDir}`;
+          if (!bestStateDist.has(kr)) {
+            bestStateDist.set(kr, dist + 1);
+            queue.push({
+              c: cur.c,
+              r: cur.r,
+              dir: rightDir,
+              cmds: [...cur.cmds, 'right'],
+              path: cur.path
+            });
+          }
+        }
+
+        return cellResults;
+      }
+
+      function cloneMapTemplate(tpl) {
+        return {
+          cols: tpl.cols,
+          rows: tpl.rows,
+          start: { ...tpl.start },
+          station: { ...tpl.station },
+          asteroids: tpl.asteroids.map((a) => ({ ...a })),
+          stages: tpl.stages.map((s) => ({ target: { ...s.target } }))
+        };
+      }
+
+      function getStageStepBounds(level, stageIndex) {
+        if (level === 'base') {
+          return { hardMin: 1, hardMax: 2, prefMin: 1, prefMax: 2 };
+        }
+        // Livello Avanzato: strictly 3..5 CodyRoby commands (3..4 early, 4..5 final)
+        return stageIndex < 5
+          ? { hardMin: 3, hardMax: 5, prefMin: 3, prefMax: 4 }
+          : { hardMin: 3, hardMax: 5, prefMin: 4, prefMax: 5 };
+      }
+
+      /* Guarantees target cell's exact BFS CodyRoby distance matches level bounds (Base: 1-2, Advanced: 3-5) */
+      function pickValidatedStageTarget(stageIndex) {
+        const map = getCurrentMap();
+        const totalStages = getTotalStages();
+        const isLastStage = stageIndex === totalStages - 1;
+        const isPenultimate = stageIndex === totalStages - 2;
+        const bounds = getStageStepBounds(state.level, stageIndex);
+
+        const reachable = bfsAllReachable(
+          state.shipPos.c,
+          state.shipPos.r,
+          state.shipDir,
+          map.asteroids,
+          map.cols,
+          map.rows
+        );
+
+        // FINAL STAGE: target is the Lunar Station
+        if (isLastStage) {
+          const stationEntry = reachable.get(`${map.station.c},${map.station.r}`);
+          if (stationEntry && stationEntry.steps >= bounds.hardMin && stationEntry.steps <= bounds.hardMax) {
+            return { target: { c: map.station.c, r: map.station.r }, solution: stationEntry };
+          }
+
+          // Relocate Lunar Station to a guaranteed cell strictly within [hardMin, hardMax]
+          const allCells = Array.from(reachable.values());
+          const prefStation = allCells.filter((e) => e.steps >= bounds.prefMin && e.steps <= bounds.prefMax);
+          const hardStation = allCells.filter((e) => e.steps >= bounds.hardMin && e.steps <= bounds.hardMax);
+          const pool = prefStation.length > 0 ? prefStation : hardStation;
+
+          if (pool.length > 0) {
+            // Prefer top rows for Lunar Station
+            pool.sort((a, b) => a.r - b.r);
+            const topRows = pool.filter((e) => e.r === pool[0].r);
+            const chosen = topRows[randInt(0, topRows.length - 1)];
+            map.station = { c: chosen.c, r: chosen.r };
+            return { target: { c: chosen.c, r: chosen.r }, solution: chosen };
+          }
+
+          // Ultimate fallback if station was already reachable
+          if (stationEntry) {
+            return { target: { c: map.station.c, r: map.station.r }, solution: stationEntry };
+          }
+          const anyCell = allCells[0];
+          map.station = { c: anyCell.c, r: anyCell.r };
+          return { target: { c: anyCell.c, r: anyCell.r }, solution: anyCell };
+        }
+
+        // INTERMEDIATE STAGES (1..N-1): Crystal Target
+        const finalBounds = getStageStepBounds(state.level, totalStages - 1);
+        const fitsNextStage = (entry) => {
+          if (isPenultimate) {
+            // Ensure EVERY shortest-path arrival heading into this crystal still leaves Station in [hardMin, hardMax]
+            for (const arrDir of entry.arrivalDirs) {
+              const toStation = solveCodyRoby(
+                entry.c, entry.r, arrDir,
+                map.station.c, map.station.r,
+                map.asteroids, map.cols, map.rows
+              );
+              if (!toStation || toStation.steps < finalBounds.hardMin || toStation.steps > finalBounds.hardMax) {
+                return false;
+              }
+            }
+            return true;
+          }
+          return true;
+        };
+
+        const isStationCell = (c, r) => c === map.station.c && r === map.station.r;
+        const wasVisited = (c, r) => state.visitedCells.some((v) => v.c === c && v.r === r);
+
+        // 1. Validate curated map's planned target first
+        const planned = map.stages[stageIndex] ? map.stages[stageIndex].target : null;
+        if (planned && !isStationCell(planned.c, planned.r)) {
+          const plannedEntry = reachable.get(`${planned.c},${planned.r}`);
+          if (
+            plannedEntry &&
+            plannedEntry.steps >= bounds.prefMin &&
+            plannedEntry.steps <= bounds.prefMax &&
+            fitsNextStage(plannedEntry)
+          ) {
+            return { target: { c: plannedEntry.c, r: plannedEntry.r }, solution: plannedEntry };
+          }
+        }
+
+        // 2. Otherwise discard & dynamically pick a validated crystal cell strictly within [hardMin, hardMax]
+        const candidates = Array.from(reachable.values()).filter((e) => !isStationCell(e.c, e.r));
+        const tiers = [
+          candidates.filter((e) => e.steps >= bounds.prefMin && e.steps <= bounds.prefMax && !wasVisited(e.c, e.r) && fitsNextStage(e)),
+          candidates.filter((e) => e.steps >= bounds.prefMin && e.steps <= bounds.prefMax && fitsNextStage(e)),
+          candidates.filter((e) => e.steps >= bounds.hardMin && e.steps <= bounds.hardMax && !wasVisited(e.c, e.r) && fitsNextStage(e)),
+          candidates.filter((e) => e.steps >= bounds.hardMin && e.steps <= bounds.hardMax && fitsNextStage(e)),
+          candidates.filter((e) => e.steps >= bounds.hardMin && e.steps <= bounds.hardMax && !wasVisited(e.c, e.r)),
+          candidates.filter((e) => e.steps >= bounds.hardMin && e.steps <= bounds.hardMax)
+        ];
+
+        for (const tier of tiers) {
+          if (tier.length > 0) {
+            const picked = tier[randInt(0, tier.length - 1)];
+            return { target: { c: picked.c, r: picked.r }, solution: picked };
+          }
+        }
+
+        const fallback = candidates[0];
+        return { target: { c: fallback.c, r: fallback.r }, solution: fallback };
+      }
+
+      /* ================================================================
+         4. GAME STATE
+      ================================================================ */
+      const state = {
+        mode: null,          // 'add' | 'sub' | 'mix' (mandatory)
+        level: 'base',       // 'base' (5x4, 8 stages, 1-2 cmds) | 'advanced' (6x5, 10 stages, 3-5 cmds)
+        maxRange: 20,        // 10 | 20
+        mapIndex: 0,
+        activeMap: null,     // Cloned map instance for current mission
+        stageIndex: 0,
+        phase: 'math',       // 'math' | 'coding'
+        shipPos: { c: 0, r: 3 },
+        shipDir: 1,          // 0=N, 1=E, 2=S, 3=W
+        shipAngle: 90,       // Cumulative CSS rotation angle in degrees
+        currentTarget: null, // BFS-validated target { c, r } for current stage
+        currentSolution: null,
+        visitedCells: [],
+        operations: [],
+        currentOp: null,
+        showHelp: true,
+        mathLocked: false,
+        codeSlots: [],
+        codingRunning: false,
+        showPathHint: false
+      };
+
+      /* ================================================================
+         5. DOM REFERENCES
+      ================================================================ */
+      const dom = {
+        appBg: document.getElementById('app-bg'),
+        starsLayer: document.getElementById('stars-layer'),
+        btnHome: document.getElementById('btn-home'),
+        stageProgress: document.getElementById('stage-progress'),
+        stageLabel: document.getElementById('stage-label'),
+        stageLabelShort: document.getElementById('stage-label-short'),
+        starsTrack: document.getElementById('stars-track'),
+        toggleVoice: document.getElementById('toggle-voice'),
+        toggleMusic: document.getElementById('toggle-music'),
+        toggleSfx: document.getElementById('toggle-sfx'),
+
+        screenMenu: document.getElementById('screen-menu'),
+        screenGame: document.getElementById('screen-game'),
+        screenVictory: document.getElementById('screen-victory'),
+
+        menuMascotBtn: document.getElementById('menu-mascot-btn'),
+        menuMascotImg: document.getElementById('menu-mascot-img'),
+        modeBtns: document.querySelectorAll('.mode-btn'),
+        levelBtns: document.querySelectorAll('.level-btn'),
+        rangeBtns: document.querySelectorAll('.range-btn'),
+        btnWelcomeAudio: document.getElementById('btn-welcome-audio'),
+        btnStartMission: document.getElementById('btn-start-mission'),
+
+        mapBadge: document.getElementById('map-badge'),
+        modeRangeBadge: document.getElementById('mode-range-badge'),
+        workPhaseBadge: document.getElementById('work-phase-badge'),
+        btnListenOp: document.getElementById('btn-listen-op'),
+        spaceGridSizer: document.getElementById('space-grid-sizer'),
+        spaceGridFrame: document.getElementById('space-grid-frame'),
+        spaceGrid: document.getElementById('space-grid'),
+        shipActor: document.getElementById('ship-actor'),
+        shipRotator: document.getElementById('ship-rotator'),
+        shipImg: document.getElementById('ship-img'),
+        gameMascotImg: document.getElementById('game-mascot-img'),
+        mascotSpeech: document.getElementById('mascot-speech'),
+
+        phaseMath: document.getElementById('phase-math'),
+        phaseCoding: document.getElementById('phase-coding'),
+        eqA: document.getElementById('eq-a'),
+        eqOp: document.getElementById('eq-op'),
+        eqB: document.getElementById('eq-b'),
+        eqEq: document.getElementById('eq-eq'),
+        dropZone: document.getElementById('drop-zone'),
+        udlSupportBox: document.getElementById('udl-support-box'),
+        mentalCalcBox: document.getElementById('mental-calc-box'),
+        btnToggleHelp: document.getElementById('btn-toggle-help'),
+        tenFramesArea: document.getElementById('ten-frames-area'),
+        helpHiddenPlaceholder: document.getElementById('help-hidden-placeholder'),
+        tenFrame1: document.getElementById('ten-frame-1'),
+        tenFrame2: document.getElementById('ten-frame-2'),
+        answersGrid: document.getElementById('answers-grid'),
+
+        solvedRecap: document.getElementById('solved-recap'),
+        codingSub: document.getElementById('coding-sub'),
+        slotsRow: document.getElementById('slots-row'),
+        arrowBtns: document.querySelectorAll('.arrow-cmd-btn'),
+        btnClearCode: document.getElementById('btn-clear-code'),
+        btnRunCode: document.getElementById('btn-run-code'),
+
+        victoryMascotImg: document.getElementById('victory-mascot-img'),
+        victoryStars: document.getElementById('victory-stars'),
+        victoryMsg: document.getElementById('victory-msg'),
+        btnPlayAgain: document.getElementById('btn-play-again'),
+        btnChangeMode: document.getElementById('btn-change-mode'),
+        confettiCanvas: document.getElementById('confetti-canvas')
+      };
+
+      /* ================================================================
+         6. DECORATIVE TWINKLING STARS & GRID ASPECT FIT
+      ================================================================ */
+      function initStars() {
+        const count = 28;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const s = document.createElement('div');
+          s.className = 'twinkle-star';
+          s.style.left = `${(i * 37 + 7) % 98}%`;
+          s.style.top = `${(i * 53 + 11) % 96}%`;
+          const sz = (i % 3) + 3;
+          s.style.width = `${sz}px`;
+          s.style.height = `${sz}px`;
+          s.style.animationDelay = `${(i * 0.27) % 3.2}s`;
+          frag.appendChild(s);
+        }
+        dom.starsLayer.appendChild(frag);
+      }
+
+      function fitSpaceGridFrame() {
+        if (!dom.screenGame.classList.contains('active')) return;
+        const rect = dom.spaceGridSizer.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const map = getCurrentMap();
+        const ratio = map.cols / map.rows;
+        dom.spaceGridFrame.style.aspectRatio = `${map.cols} / ${map.rows}`;
+        let w = rect.width;
+        let h = w / ratio;
+        if (h > rect.height) {
+          h = rect.height;
+          w = h * ratio;
+        }
+        dom.spaceGridFrame.style.width = `${Math.floor(w)}px`;
+        dom.spaceGridFrame.style.height = `${Math.floor(h)}px`;
+      }
+
+      window.addEventListener('resize', fitSpaceGridFrame);
+
+      /* ================================================================
+         7. APPLY INITIAL ASSETS & SCREEN NAVIGATION
+      ================================================================ */
+      function applyInitialAssets() {
+        setMascotImage(dom.menuMascotImg, 'mascotte_saluta');
+        setMascotImage(dom.gameMascotImg, 'mascotte_saluta');
+        setMascotImage(dom.victoryMascotImg, 'mascotte_esulta');
+        setImgWithFallback(dom.shipImg, 'navetta');
+        dom.spaceGridFrame.style.backgroundImage = `url('${assetState.bgGameUrl}')`;
+        updateBackgroundForActiveScreen();
+      }
+
+      function updateBackgroundForActiveScreen() {
+        if (dom.screenMenu.classList.contains('active')) {
+          dom.appBg.style.backgroundImage = `url('${assetState.bgMenuUrl}')`;
+        } else {
+          dom.appBg.style.backgroundImage = `url('${assetState.bgGameUrl}')`;
+        }
+      }
+
+      function showScreen(screenName) {
+        stopVoice();
+        stopConfetti();
+
+        dom.screenMenu.classList.toggle('active', screenName === 'menu');
+        dom.screenGame.classList.toggle('active', screenName === 'game');
+        dom.screenVictory.classList.toggle('active', screenName === 'victory');
+
+        const isGame = screenName === 'game';
+        dom.btnHome.style.display = isGame ? 'inline-flex' : 'none';
+        dom.stageProgress.style.display = isGame ? 'inline-flex' : 'none';
+
+        updateBackgroundForActiveScreen();
+        if (isGame) {
+          requestAnimationFrame(fitSpaceGridFrame);
+        }
+      }
+
+      /* ================================================================
+         8. RICH 8-STAGE OPERATION GENERATOR
+            (Zero, Numeri Amici del 10/20, Passaggio alla Decina, No Duplicates)
+      ================================================================ */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildPools(op, maxRange) {
+        const zeroPool = [];
+        const friendsPool = [];
+        const bridgePool = [];
+        const generalPool = [];
+
+        if (op === '+') {
+          for (let a = 0; a <= maxRange; a++) {
+            for (let b = 0; b <= maxRange - a; b++) {
+              const res = a + b;
+              if (a === 0 && b === 0) continue; // skip 0+0 to keep meaningful
+              const item = { a, op: '+', b, answer: res };
+
+              if (a === 0 || b === 0) {
+                zeroPool.push(item);
+              } else if (res === 10 || (maxRange === 20 && res === 20)) {
+                friendsPool.push(item);
+              } else if (maxRange === 20 && a < 10 && b < 10 && res > 10) {
+                bridgePool.push(item);
+              } else {
+                generalPool.push(item);
+              }
+            }
+          }
+        } else {
+          for (let a = 1; a <= maxRange; a++) {
+            for (let b = 0; b <= a; b++) {
+              const res = a - b;
+              const item = { a, op: '-', b, answer: res };
+
+              if (b === 0 || res === 0) {
+                zeroPool.push(item);
+              } else if (a === 10 || (maxRange === 20 && a === 20)) {
+                friendsPool.push(item);
+              } else if (maxRange === 20 && a > 10 && res < 10) {
+                bridgePool.push(item);
+              } else {
+                generalPool.push(item);
+              }
+            }
+          }
+        }
+
+        return {
+          zero: shuffle(zeroPool),
+          friends: shuffle(friendsPool),
+          bridge: shuffle(bridgePool),
+          general: shuffle(generalPool)
+        };
+      }
+
+      function makeChoices(answer, maxRange) {
+        const distractors = new Set();
+        const offsets = shuffle([-3, -2, -1, 1, 2, 3, 4, -4, 5, -5]);
+        for (const d of offsets) {
+          const candidate = answer + d;
+          if (candidate >= 0 && candidate <= maxRange && candidate !== answer) {
+            distractors.add(candidate);
+            if (distractors.size === 2) break;
+          }
+        }
+        while (distractors.size < 2) {
+          const c = randInt(0, maxRange);
+          if (c !== answer) distractors.add(c);
+        }
+        return shuffle([answer, ...Array.from(distractors)]);
+      }
+
+      function generateMissionOperations(mode, maxRange, totalCount = getTotalStages()) {
+        let opTypes;
+        if (mode === 'add') {
+          opTypes = Array(totalCount).fill('+');
+        } else if (mode === 'sub') {
+          opTypes = Array(totalCount).fill('-');
+        } else {
+          // Exact 50/50 split (4+4 for Base 8 stages, 5+5 for Advanced 10 stages)
+          const half = Math.floor(totalCount / 2);
+          opTypes = shuffle([
+            ...Array(half).fill('+'),
+            ...Array(totalCount - half).fill('-')
+          ]);
+        }
+
+        const poolsByOp = {
+          '+': buildPools('+', maxRange),
+          '-': buildPools('-', maxRange)
+        };
+
+        // Category schedule across all 8 or 10 stages for rich pedagogical variety
+        const baseCats = maxRange === 20
+          ? ['zero', 'friends', 'friends', 'bridge', 'bridge', 'general', 'general', 'general', 'bridge', 'friends']
+          : ['zero', 'friends', 'friends', 'general', 'general', 'general', 'general', 'friends', 'zero', 'general'];
+        const desiredCategories = shuffle(baseCats.slice(0, totalCount));
+
+        const usedKeys = new Set();
+        const ops = [];
+
+        const pickFromPool = (poolList) => {
+          while (poolList.length > 0) {
+            const candidate = poolList.pop();
+            const key = `${candidate.a}${candidate.op}${candidate.b}`;
+            if (!usedKeys.has(key)) {
+              usedKeys.add(key);
+              return candidate;
+            }
+          }
+          return null;
+        };
+
+        for (let i = 0; i < totalCount; i++) {
+          const op = opTypes[i];
+          const pools = poolsByOp[op];
+          const cat = desiredCategories[i];
+
+          let chosen =
+            pickFromPool(pools[cat]) ||
+            pickFromPool(pools.general) ||
+            pickFromPool(pools.friends) ||
+            pickFromPool(pools.bridge) ||
+            pickFromPool(pools.zero);
+
+          // Ultimate safety fallback
+          if (!chosen) {
+            const a = op === '+' ? randInt(1, Math.floor(maxRange / 2)) : randInt(2, maxRange);
+            const b = op === '+' ? randInt(1, maxRange - a) : randInt(1, a);
+            chosen = { a, op, b, answer: op === '+' ? a + b : a - b };
+          }
+
+          ops.push({
+            ...chosen,
+            choices: makeChoices(chosen.answer, maxRange)
+          });
+        }
+
+        return ops;
+      }
+
+      /* ================================================================
+         9. MASCOT HELPER
+      ================================================================ */
+      function setMascot(mood, text) {
+        const fileMap = {
+          saluta: 'mascotte_saluta',
+          pensa: 'mascotte_pensa',
+          esulta: 'mascotte_esulta'
+        };
+        setMascotImage(dom.gameMascotImg, fileMap[mood] || 'mascotte_saluta');
+        dom.gameMascotImg.classList.remove('pop');
+        void dom.gameMascotImg.offsetWidth;
+        dom.gameMascotImg.classList.add('pop');
+        dom.mascotSpeech.textContent = text;
+      }
+
+      /* ================================================================
+         10. MAP RENDERING & SPACESHIP CONTROL (5x4 GRID)
+      ================================================================ */
+      function getCurrentMapPool() {
+        return state.level === 'advanced' ? ADVANCED_MAPS : BASE_MAPS;
+      }
+
+      function getCurrentMap() {
+        if (state.activeMap) return state.activeMap;
+        const pool = getCurrentMapPool();
+        return pool[state.mapIndex % pool.length];
+      }
+
+      function isAsteroid(c, r) {
+        return getCurrentMap().asteroids.some((a) => a.c === c && a.r === r);
+      }
+
+      function renderMap() {
+        const map = getCurrentMap();
+        const target = state.currentTarget || (map.stages[state.stageIndex] ? map.stages[state.stageIndex].target : map.station);
+        const hintCells = state.currentSolution ? state.currentSolution.hintPath : [];
+
+        dom.spaceGrid.style.gridTemplateColumns = `repeat(${map.cols}, 1fr)`;
+        dom.spaceGrid.style.gridTemplateRows = `repeat(${map.rows}, 1fr)`;
+        dom.shipActor.style.width = `${100 / map.cols}%`;
+        dom.shipActor.style.height = `${100 / map.rows}%`;
+        dom.spaceGrid.innerHTML = '';
+
+        for (let r = 0; r < map.rows; r++) {
+          for (let c = 0; c < map.cols; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'grid-cell';
+            cell.dataset.c = c;
+            cell.dataset.r = r;
+
+            const isVisited = state.visitedCells.some((v) => v.c === c && v.r === r);
+            if (isVisited && !(state.shipPos.c === c && state.shipPos.r === r)) {
+              cell.classList.add('visited');
+            }
+
+            const isTarget = target && target.c === c && target.r === r;
+            const isStation = map.station.c === c && map.station.r === r;
+
+            if (state.showPathHint && hintCells.some((h) => h.c === c && h.r === r)) {
+              cell.classList.add('hint-cell');
+            }
+
+            if (isTarget) {
+              cell.classList.add('target-cell');
+            }
+
+            if (isAsteroid(c, r)) {
+              const ast = document.createElement('img');
+              ast.className = 'cell-item asteroid-img';
+              ast.alt = 'ASTEROIDE';
+              setImgWithFallback(ast, 'asteroide');
+              cell.appendChild(ast);
+            } else if (isStation) {
+              const st = document.createElement('img');
+              st.className = 'cell-item station-img';
+              st.alt = 'STAZIONE LUNARE';
+              setImgWithFallback(st, 'stazione_lunare');
+              cell.appendChild(st);
+            } else if (isTarget && !(state.shipPos.c === c && state.shipPos.r === r)) {
+              const cr = document.createElement('img');
+              cr.className = 'cell-item beacon-crystal';
+              cr.alt = 'CRISTALLO OBBIETTIVO';
+              setImgWithFallback(cr, 'cristallo');
+              cell.appendChild(cr);
+            }
+
+            dom.spaceGrid.appendChild(cell);
+          }
+        }
+
+        positionShip(state.shipPos.c, state.shipPos.r, state.shipAngle);
+      }
+
+      function positionShip(c, r, angleDeg) {
+        const map = getCurrentMap();
+        dom.shipActor.style.left = `${(c * 100) / map.cols}%`;
+        dom.shipActor.style.top = `${(r * 100) / map.rows}%`;
+        dom.shipRotator.style.transform = `rotate(${angleDeg}deg)`;
+        dom.shipActor.dataset.heading = HEADINGS[state.shipDir].name;
+      }
+
+      /* ================================================================
+         11. TEN-FRAMES (BASE) vs MENTAL CALCULATION CARD (ADVANCED)
+      ================================================================ */
+      function renderSupportArea(opObj) {
+        if (state.level === 'advanced') {
+          dom.udlSupportBox.style.display = 'none';
+          dom.mentalCalcBox.classList.add('active');
+          return;
+        }
+
+        dom.udlSupportBox.style.display = 'flex';
+        dom.mentalCalcBox.classList.remove('active');
+        renderTenFrames(opObj);
+      }
+
+      function renderTenFrames(opObj) {
+        dom.tenFrame1.innerHTML = '';
+        dom.tenFrame2.innerHTML = '';
+
+        const totalSlots = 20;
+        const { a, op, b } = opObj;
+
+        for (let i = 0; i < totalSlots; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'tf-slot';
+          slot.dataset.idx = i;
+
+          let hasCrystal = false;
+          let countNum = null;
+
+          if (op === '+') {
+            if (i < a) {
+              hasCrystal = true;
+              slot.classList.add('group-a', 'active-crystal');
+              countNum = i + 1;
+            } else if (i < a + b) {
+              hasCrystal = true;
+              slot.classList.add('group-b', 'active-crystal');
+              countNum = i + 1;
+            }
+          } else {
+            const remain = a - b;
+            if (i < remain) {
+              hasCrystal = true;
+              slot.classList.add('group-a', 'active-crystal');
+              countNum = i + 1;
+            } else if (i < a) {
+              hasCrystal = true;
+              slot.classList.add('group-sub');
+            }
+          }
+
+          if (hasCrystal) {
+            const img = document.createElement('img');
+            img.className = 'tf-crystal';
+            img.alt = 'CRISTALLO';
+            setImgWithFallback(img, 'cristallo');
+            slot.appendChild(img);
+
+            if (countNum !== null) {
+              const badge = document.createElement('span');
+              badge.className = 'tf-count-badge';
+              badge.textContent = String(countNum);
+              slot.appendChild(badge);
+            }
+          }
+
+          if (i < 10) {
+            dom.tenFrame1.appendChild(slot);
+          } else {
+            dom.tenFrame2.appendChild(slot);
+          }
+        }
+
+        applyHelpVisibility();
+      }
+
+      function applyHelpVisibility() {
+        dom.tenFramesArea.classList.toggle('hidden-help', !state.showHelp);
+        dom.helpHiddenPlaceholder.classList.toggle('visible', !state.showHelp);
+        dom.btnToggleHelp.textContent = state.showHelp ? '👁️ NASCONDI AIUTO' : '👁️ MOSTRA AIUTO';
+        dom.btnToggleHelp.setAttribute('aria-expanded', String(state.showHelp));
+      }
+
+      function illuminateTenFramesForCounting() {
+        if (state.level === 'advanced') {
+          dom.udlSupportBox.style.display = 'none';
+          dom.mentalCalcBox.classList.add('active');
+          dom.mentalCalcBox.classList.remove('pulse-encourage');
+          void dom.mentalCalcBox.offsetWidth;
+          dom.mentalCalcBox.classList.add('pulse-encourage');
+          return;
+        }
+        if (!state.showHelp) {
+          state.showHelp = true;
+          applyHelpVisibility();
+        }
+        const activeSlots = document.querySelectorAll('.tf-slot.active-crystal');
+        activeSlots.forEach((slot) => {
+          slot.classList.remove('scaffold-glow');
+          slot.classList.add('show-count');
+        });
+        activeSlots.forEach((slot, idx) => {
+          setTimeout(() => {
+            slot.classList.add('scaffold-glow');
+            setTimeout(() => {
+              slot.classList.remove('scaffold-glow');
+            }, 650);
+          }, idx * 120);
+        });
+      }
+
+      /* ================================================================
+         12. STAGE LIFECYCLE & PHASE 1 (MATH) + DUAL INPUT (TAP / DRAG)
+      ================================================================ */
+      function renderStarsTrack(total) {
+        dom.starsTrack.innerHTML = '';
+        dom.starsTrack.classList.toggle('stars-ten', total >= 10);
+        for (let i = 0; i < total; i++) {
+          const span = document.createElement('span');
+          span.className = 'mini-star';
+          span.dataset.star = String(i);
+          span.textContent = '⭐';
+          dom.starsTrack.appendChild(span);
+        }
+      }
+
+      function updateStageHeader() {
+        const total = getTotalStages();
+        const map = getCurrentMap();
+        if (dom.starsTrack.children.length !== total) {
+          renderStarsTrack(total);
+        }
+
+        dom.stageLabel.textContent = `TAPPA ${state.stageIndex + 1} DI ${total}`;
+        dom.stageLabelShort.textContent = `${state.stageIndex + 1}/${total}`;
+        const stars = dom.starsTrack.querySelectorAll('.mini-star');
+        stars.forEach((st, idx) => {
+          st.classList.toggle('earned', idx < state.stageIndex);
+        });
+
+        dom.mapBadge.textContent = `🗺️ MAPPA SPAZIALE ${map.cols}×${map.rows}`;
+        const lvlText = state.level === 'advanced' ? 'AVANZATO' : 'BASE';
+        dom.modeRangeBadge.textContent = `${lvlText} • ENTRO IL ${state.maxRange}`;
+      }
+
+      function startStage(index) {
+        state.stageIndex = index;
+        state.phase = 'math';
+        state.mathLocked = false;
+        state.codeSlots = [];
+        state.codingRunning = false;
+        state.showPathHint = false;
+        state.currentOp = state.operations[index];
+
+        // Pick & validate target strictly via live BFS (Base: 1-2 cmds, Advanced: 3-5 cmds)
+        const validated = pickValidatedStageTarget(index);
+        state.currentTarget = validated.target;
+        state.currentSolution = validated.solution;
+
+        updateStageHeader();
+        renderMap();
+        requestAnimationFrame(fitSpaceGridFrame);
+        enterPhaseMath();
+      }
+
+      function enterPhaseMath() {
+        state.phase = 'math';
+        dom.phaseMath.classList.add('active');
+        dom.phaseCoding.classList.remove('active');
+        dom.btnListenOp.style.display = 'inline-flex';
+        dom.workPhaseBadge.classList.remove('phase-coding');
+        dom.workPhaseBadge.textContent = state.level === 'advanced'
+          ? '🧠 FASE 1 • CALCOLO MENTALE'
+          : '💎 FASE 1 • CALCOLO DEI CRISTALLI';
+
+        const { a, op, b, choices } = state.currentOp;
+        dom.eqA.textContent = String(a);
+        dom.eqOp.textContent = op === '+' ? '+' : '−';
+        dom.eqOp.classList.toggle('op-add', op === '+');
+        dom.eqOp.classList.toggle('op-sub', op === '-');
+        dom.eqB.textContent = String(b);
+
+        dom.dropZone.textContent = '?';
+        dom.dropZone.classList.remove('solved', 'drag-over');
+
+        renderSupportArea(state.currentOp);
+        renderAnswerButtons(choices);
+
+        setMascot(
+          'saluta',
+          `TAPPA ${state.stageIndex + 1} DI ${getTotalStages()}! QUANTO FA ${a} ${op === '+' ? 'PIÙ' : 'MENO'} ${b}? TOCCA O TRASCINA IL RISULTATO!`
+        );
+
+        // Speak operation sequence immediately (0 ms delay) identically for ENTRO IL 10 and ENTRO IL 20
+        if (dom.screenGame.classList.contains('active') && state.phase === 'math' && !state.mathLocked) {
+          playOperationSequence(a, op, b);
+        }
+      }
+
+      function renderAnswerButtons(choices) {
+        dom.answersGrid.innerHTML = '';
+        choices.forEach((val) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'answer-btn';
+          btn.textContent = String(val);
+          btn.dataset.value = String(val);
+          btn.setAttribute('aria-label', `RISPOSTA ${val}`);
+          attachDualInput(btn, val);
+          dom.answersGrid.appendChild(btn);
+        });
+      }
+
+      /* Dual Input: Tap/Click OR Smooth Pointer Drag & Drop into '?' */
+      function attachDualInput(btn, value) {
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let isDragging = false;
+        let ghost = null;
+
+        const isOverDropZone = (x, y) => {
+          const rect = dom.dropZone.getBoundingClientRect();
+          const pad = 28;
+          return (
+            x >= rect.left - pad &&
+            x <= rect.right + pad &&
+            y >= rect.top - pad &&
+            y <= rect.bottom + pad
+          );
+        };
+
+        const cleanupDrag = () => {
+          if (ghost) {
+            ghost.remove();
+            ghost = null;
+          }
+          btn.classList.remove('dragging-origin');
+          dom.dropZone.classList.remove('drag-over');
+          pointerId = null;
+          isDragging = false;
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (btn.disabled || state.mathLocked) return;
+          ensureAudioCtx();
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          isDragging = false;
+          try { btn.setPointerCapture(pointerId); } catch (_) {}
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+          if (e.pointerId !== pointerId || btn.disabled || state.mathLocked) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (!isDragging && Math.hypot(dx, dy) > 10) {
+            isDragging = true;
+            btn.classList.add('dragging-origin');
+            ghost = document.createElement('div');
+            ghost.className = 'drag-ghost';
+            ghost.textContent = String(value);
+            document.body.appendChild(ghost);
+          }
+
+          if (isDragging && ghost) {
+            ghost.style.left = `${e.clientX}px`;
+            ghost.style.top = `${e.clientY}px`;
+            dom.dropZone.classList.toggle('drag-over', isOverDropZone(e.clientX, e.clientY));
+          }
+        });
+
+        btn.addEventListener('pointerup', (e) => {
+          if (e.pointerId !== pointerId) return;
+          const wasDragging = isDragging;
+          const droppedOnTarget = wasDragging && isOverDropZone(e.clientX, e.clientY);
+          try { btn.releasePointerCapture(pointerId); } catch (_) {}
+          cleanupDrag();
+
+          if (btn.disabled || state.mathLocked) return;
+
+          if (!wasDragging) {
+            handleAnswerSubmission(value, btn);
+          } else if (droppedOnTarget) {
+            handleAnswerSubmission(value, btn);
+          }
+        });
+
+        btn.addEventListener('pointercancel', () => {
+          cleanupDrag();
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !btn.disabled && !state.mathLocked) {
+            e.preventDefault();
+            handleAnswerSubmission(value, btn);
+          }
+        });
+      }
+
+      function handleAnswerSubmission(selectedValue, btnEl) {
+        if (state.mathLocked) return;
+        const { answer } = state.currentOp;
+
+        if (selectedValue === answer) {
+          state.mathLocked = true;
+          btnEl.classList.add('correct-picked');
+          dom.dropZone.textContent = String(answer);
+          dom.dropZone.classList.add('solved');
+
+          dom.answersGrid.querySelectorAll('.answer-btn').forEach((el) => {
+            el.disabled = true;
+          });
+
+          setMascot('esulta', 'FANTASTICO! ORA PROGRAMMA LA NAVETTA CON LE FRECCE!');
+          playSfx('correct');
+          playVoiceClip('voce_bravo');
+
+          setTimeout(() => {
+            if (dom.screenGame.classList.contains('active') && state.stageIndex < getTotalStages()) {
+              enterPhaseCoding();
+            }
+          }, 1250);
+        } else {
+          btnEl.disabled = true;
+          btnEl.classList.add('wrong-used');
+          const isAdvanced = state.level === 'advanced';
+          const retryMsg = isAdvanced
+            ? 'OPS! CONTA BENE E RIPROVA!'
+            : 'CONTROLLA BENE I CRISTALLI LUMINOSI E RIPROVA!';
+          setMascot('pensa', retryMsg);
+          playSfx('retry');
+          playVoiceClip(isAdvanced ? 'voce_riprova_avanzato' : 'voce_riprova');
+          illuminateTenFramesForCounting();
+        }
+      }
+
+      /* ================================================================
+         13. PHASE 2: CODYROBY EGOCENTRIC CODING
+             (BASE: 1-2 INSTRUCTIONS | ADVANCED: 2-4 INSTRUCTIONS)
+      ================================================================ */
+      function getRequiredSteps() {
+        return state.currentSolution ? state.currentSolution.steps : 1;
+      }
+
+      function enterPhaseCoding() {
+        state.phase = 'coding';
+        state.codeSlots = [];
+        state.codingRunning = false;
+
+        // Re-verify exact shortest CodyRoby sequence from live position & orientation to validated target
+        const map = getCurrentMap();
+        const target = state.currentTarget;
+        const freshSol = solveCodyRoby(
+          state.shipPos.c,
+          state.shipPos.r,
+          state.shipDir,
+          target.c,
+          target.r,
+          map.asteroids,
+          map.cols,
+          map.rows
+        );
+        if (freshSol) {
+          state.currentSolution = freshSol;
+        }
+
+        dom.phaseMath.classList.remove('active');
+        dom.phaseCoding.classList.add('active');
+        dom.btnListenOp.style.display = 'none';
+        dom.workPhaseBadge.classList.add('phase-coding');
+        dom.workPhaseBadge.textContent = '🚀 FASE 2 • CODING CODYROBY';
+
+        const { a, op, b, answer } = state.currentOp;
+        dom.solvedRecap.textContent = `${a} ${op === '+' ? '+' : '−'} ${b} = ${answer} ✅`;
+
+        const req = getRequiredSteps();
+        const isLastStage = state.stageIndex === getTotalStages() - 1;
+        const goalWord = isLastStage ? 'LA STAZIONE LUNARE' : 'IL CRISTALLO LUMINOSO';
+        dom.codingSub.textContent = req === 1
+          ? `INSERISCI 1 ISTRUZIONE PER RAGGIUNGERE ${goalWord}`
+          : `INSERISCI ${req} ISTRUZIONI IN SEQUENZA PER RAGGIUNGERE ${goalWord}`;
+
+        setMascot(
+          'saluta',
+          isLastStage
+            ? `ULTIMA TAPPA! GUARDA DOVE PUNTA LA NAVETTA E RAGGIUNGI LA STAZIONE LUNARE!`
+            : `GUARDA DOVE PUNTA LA NAVETTA! USA ${req} ${req === 1 ? 'ISTRUZIONE' : 'ISTRUZIONI'} PER IL CRISTALLO!`
+        );
+
+        renderCodeSlots();
+        updateCodingButtons();
+      }
+
+      const CMD_META = {
+        left: {
+          label: 'SINISTRA',
+          slotClass: 'slot-left',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53 56 V34 A20 20 0 0 0 33 14 H30 V6 L10 21 L30 36 V28 H33 A6 6 0 0 1 39 34 V56 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>'
+        },
+        forward: {
+          label: 'AVANTI',
+          slotClass: 'slot-forward',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L54 29 H41 V57 H23 V29 H10 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>'
+        },
+        right: {
+          label: 'DESTRA',
+          slotClass: 'slot-right',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 56 V34 A20 20 0 0 1 31 14 H34 V6 L54 21 L34 36 V28 H31 A6 6 0 0 0 25 34 V56 Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/></svg>'
+        }
+      };
+
+      function renderCodeSlots(executingIndex = -1) {
+        const req = getRequiredSteps();
+        dom.slotsRow.innerHTML = '';
+        dom.slotsRow.classList.toggle('slots-compact', req >= 3 && req <= 4);
+        dom.slotsRow.classList.toggle('slots-five', req >= 5);
+
+        for (let i = 0; i < req; i++) {
+          if (i > 0) {
+            const conn = document.createElement('span');
+            conn.className = 'slots-connector';
+            conn.textContent = '➔';
+            dom.slotsRow.appendChild(conn);
+          }
+
+          const cmd = state.codeSlots[i];
+          const slot = document.createElement('div');
+          slot.className = 'code-slot';
+          if (cmd) {
+            slot.classList.add('filled', CMD_META[cmd].slotClass);
+          }
+          if (i === executingIndex) {
+            slot.classList.add('executing');
+          }
+
+          const num = document.createElement('span');
+          num.className = 'slot-num';
+          num.textContent = String(i + 1);
+          slot.appendChild(num);
+
+          if (cmd) {
+            const meta = CMD_META[cmd];
+            const ic = document.createElement('span');
+            ic.className = 'slot-arrow-icon';
+            ic.innerHTML = meta.svg;
+            const lb = document.createElement('span');
+            lb.className = 'slot-arrow-text';
+            lb.textContent = meta.label;
+            slot.appendChild(ic);
+            slot.appendChild(lb);
+
+            slot.title = 'TOCCA PER TOGLIERE QUESTA ISTRUZIONE';
+            slot.addEventListener('click', () => {
+              if (state.codingRunning) return;
+              playSfx('click');
+              state.codeSlots.splice(i, 1);
+              renderCodeSlots();
+              updateCodingButtons();
+            });
+          } else {
+            const hint = document.createElement('span');
+            hint.className = 'slot-empty-hint';
+            hint.textContent = `PASSO ${i + 1}`;
+            slot.appendChild(hint);
+          }
+
+          dom.slotsRow.appendChild(slot);
+        }
+      }
+
+      function updateCodingButtons() {
+        const req = getRequiredSteps();
+        const isFull = state.codeSlots.length >= req;
+
+        dom.arrowBtns.forEach((btn) => {
+          btn.disabled = state.codingRunning || isFull;
+        });
+
+        dom.btnClearCode.disabled = state.codingRunning || state.codeSlots.length === 0;
+        dom.btnRunCode.disabled = state.codingRunning || !isFull;
+      }
+
+      function addDirectionCommand(cmd) {
+        if (state.codingRunning) return;
+        const req = getRequiredSteps();
+        if (state.codeSlots.length >= req) return;
+        playSfx('select');
+        state.codeSlots.push(cmd);
+        renderCodeSlots();
+        updateCodingButtons();
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function executeCodingSequence() {
+        if (state.codingRunning) return;
+        const req = getRequiredSteps();
+        if (state.codeSlots.length !== req) return;
+
+        state.codingRunning = true;
+        updateCodingButtons();
+
+        const map = getCurrentMap();
+        const target = state.currentTarget;
+        const totalStages = getTotalStages();
+        const isLastStage = state.stageIndex === totalStages - 1;
+        const stageStartPos = { c: state.shipPos.c, r: state.shipPos.r };
+        const stageStartDir = state.shipDir;
+        const stageStartAngle = state.shipAngle;
+
+        let curC = stageStartPos.c;
+        let curR = stageStartPos.r;
+        let curDir = stageStartDir;
+        let curAngle = stageStartAngle;
+        let collided = false;
+        const stepTrail = [];
+
+        for (let i = 0; i < state.codeSlots.length; i++) {
+          const cmd = state.codeSlots[i];
+          renderCodeSlots(i);
+
+          if (cmd === 'left') {
+            // Egocentric turn 90° counterclockwise in place
+            curDir = (curDir + 3) % 4;
+            curAngle -= 90;
+            state.shipDir = curDir;
+            state.shipAngle = curAngle;
+            playSfx('turn');
+            positionShip(curC, curR, curAngle);
+            await sleep(420);
+          } else if (cmd === 'right') {
+            // Egocentric turn 90° clockwise in place
+            curDir = (curDir + 1) % 4;
+            curAngle += 90;
+            state.shipDir = curDir;
+            state.shipAngle = curAngle;
+            playSfx('turn');
+            positionShip(curC, curR, curAngle);
+            await sleep(420);
+          } else if (cmd === 'forward') {
+            // Egocentric move 1 tile in the current nose heading
+            const h = HEADINGS[curDir];
+            const nextC = curC + h.dc;
+            const nextR = curR + h.dr;
+
+            if (nextC < 0 || nextC >= map.cols || nextR < 0 || nextR >= map.rows || isAsteroid(nextC, nextR)) {
+              collided = true;
+              break;
+            }
+
+            playSfx('move');
+            curC = nextC;
+            curR = nextR;
+            stepTrail.push({ c: curC, r: curR });
+            state.shipPos = { c: curC, r: curR };
+            positionShip(curC, curR, curAngle);
+            await sleep(460);
+          }
+        }
+
+        const reachedTarget = !collided && curC === target.c && curR === target.r;
+
+        if (reachedTarget) {
+          state.visitedCells.push(stageStartPos);
+          stepTrail.forEach((p) => state.visitedCells.push(p));
+          state.showPathHint = false;
+          renderMap();
+
+          const stars = dom.starsTrack.querySelectorAll('.mini-star');
+          if (stars[state.stageIndex]) {
+            stars[state.stageIndex].classList.add('earned');
+          }
+
+          playCrystalSparkleTone();
+          setMascot(
+            'esulta',
+            isLastStage
+              ? 'MISSIONE COMPIUTA! ABBIAMO RAGGIUNTO LA STAZIONE LUNARE!'
+              : 'OTTIMO LAVORO! CRISTALLO RACCOLTO!'
+          );
+
+          await sleep(1050);
+
+          if (state.stageIndex < totalStages - 1) {
+            startStage(state.stageIndex + 1);
+          } else {
+            showVictoryScreen();
+          }
+        } else {
+          // Solo effetto sonoro Tone.js nella Fase 2 (nessun file vocale MP3)
+          stopVoice();
+          playCodingErrorTone();
+          dom.shipActor.classList.remove('bump');
+          void dom.shipActor.offsetWidth;
+          dom.shipActor.classList.add('bump');
+
+          // Coherent feedback: never mention crystals on Stage 8 (Lunar Station)
+          const errorFeedback = isLastStage
+            ? 'OPS! CONTROLLA LA ROTTA E GUIDA LA NAVETTA FINO ALLA STAZIONE LUNARE!'
+            : 'OPS! CONTROLLA DOVE GUARDA LA NAVETTA E RAGGIUNGI IL CRISTALLO LUMINOSO!';
+
+          setMascot('pensa', errorFeedback);
+
+          await sleep(500);
+
+          state.shipPos = { c: stageStartPos.c, r: stageStartPos.r };
+          state.shipDir = stageStartDir;
+          state.shipAngle = stageStartAngle;
+          state.showPathHint = true;
+          state.codeSlots = [];
+          state.codingRunning = false;
+          renderMap();
+          renderCodeSlots();
+          updateCodingButtons();
+        }
+      }
+
+      /* ================================================================
+         14. VICTORY SCREEN & CONFETTI CELEBRATION (8 OR 10 STARS)
+      ================================================================ */
+      function showVictoryScreen() {
+        showScreen('victory');
+        setMascotImage(dom.victoryMascotImg, 'mascotte_esulta');
+
+        const total = getTotalStages();
+        const modeLabel = state.mode === 'add' ? 'DELLE ADDIZIONI' :
+                          state.mode === 'sub' ? 'DELLE SOTTRAZIONI' : 'DELLA SFIDA MISTA';
+        const levelLabel = state.level === 'advanced' ? 'LIVELLO AVANZATO' : 'LIVELLO BASE';
+        dom.victoryMsg.textContent = `FANTASTICO! HAI RAGGIUNTO LA STAZIONE LUNARE COMPLETANDO TUTTE E ${total} LE TAPPE ${modeLabel} (${levelLabel} • ENTRO IL ${state.maxRange})!`;
+
+        dom.victoryStars.innerHTML = '';
+        dom.victoryStars.setAttribute('aria-label', total === 10 ? 'DIECI STELLE' : 'OTTO STELLE');
+        for (let i = 0; i < total; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'big-star';
+          sp.textContent = '⭐';
+          dom.victoryStars.appendChild(sp);
+        }
+
+        const bigStars = dom.victoryStars.querySelectorAll('.big-star');
+        bigStars.forEach((s, idx) => {
+          setTimeout(() => s.classList.add('show'), 90 + idx * 85);
+        });
+
+        startConfetti();
+        playSfx('victory');
+        playVoiceClip('voce_vittoria');
+      }
+
+      let confettiRaf = null;
+      let confettiPieces = [];
+
+      function startConfetti() {
+        const canvas = dom.confettiCanvas;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ['#ffc933', '#18d8ff', '#1fd179', '#ff7a29', '#a36bff', '#ffffff'];
+        confettiPieces = Array.from({ length: 100 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.6,
+          w: 7 + Math.random() * 8,
+          h: 6 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.2 + Math.random() * 3.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.14,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const loop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          confettiPieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y < canvas.height + 30) alive = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (alive) {
+            confettiRaf = requestAnimationFrame(loop);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiRaf = null;
+          }
+        };
+
+        confettiRaf = requestAnimationFrame(loop);
+      }
+
+      function stopConfetti() {
+        if (confettiRaf) {
+          cancelAnimationFrame(confettiRaf);
+          confettiRaf = null;
+        }
+        const ctx = dom.confettiCanvas.getContext('2d');
+        ctx.clearRect(0, 0, dom.confettiCanvas.width, dom.confettiCanvas.height);
+      }
+
+      /* ================================================================
+         15. LAUNCH NEW MISSION
+      ================================================================ */
+      function startMission(switchMap = false) {
+        if (!state.mode) {
+          dom.modeBtns.forEach((b) => {
+            b.classList.remove('alert-pulse');
+            void b.offsetWidth;
+            b.classList.add('alert-pulse');
+          });
+          playSfx('retry');
+          return;
+        }
+
+        if (switchMap) {
+          state.mapIndex = (state.mapIndex + 1) % getCurrentMapPool().length;
+        } else {
+          state.mapIndex = 0;
+        }
+
+        const pool = getCurrentMapPool();
+        state.activeMap = cloneMapTemplate(pool[state.mapIndex % pool.length]);
+        const map = state.activeMap;
+        state.shipPos = { c: map.start.c, r: map.start.r };
+        state.shipDir = map.start.dir;
+        state.shipAngle = map.start.dir * 90;
+        state.currentTarget = null;
+        state.currentSolution = null;
+        state.visitedCells = [];
+        state.operations = generateMissionOperations(state.mode, state.maxRange, getTotalStages());
+        state.showHelp = state.level === 'base';
+
+        renderStarsTrack(getTotalStages());
+        showScreen('game');
+        startStage(0);
+      }
+
+      /* ================================================================
+         16. EVENT WIRING
+      ================================================================ */
+      dom.toggleVoice.addEventListener('click', () => {
+        audioConfig.voice = !audioConfig.voice;
+        dom.toggleVoice.classList.toggle('is-on', audioConfig.voice);
+        dom.toggleVoice.classList.toggle('is-off', !audioConfig.voice);
+        dom.toggleVoice.setAttribute('aria-pressed', String(audioConfig.voice));
+        if (!audioConfig.voice) stopVoice();
+        playSfx('click');
+      });
+
+      dom.toggleMusic.addEventListener('click', () => {
+        setMusicEnabled(!audioConfig.music);
+        playSfx('click');
+      });
+
+      dom.toggleSfx.addEventListener('click', () => {
+        audioConfig.sfx = !audioConfig.sfx;
+        dom.toggleSfx.classList.toggle('is-on', audioConfig.sfx);
+        dom.toggleSfx.classList.toggle('is-off', !audioConfig.sfx);
+        dom.toggleSfx.setAttribute('aria-pressed', String(audioConfig.sfx));
+        if (audioConfig.sfx) playSfx('click');
+      });
+
+      // Menu: mandatory challenge mode selection
+      dom.modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudioCtx();
+          playSfx('select');
+          state.mode = btn.dataset.mode;
+          dom.modeBtns.forEach((b) => {
+            const isSel = b === btn;
+            b.classList.remove('alert-pulse');
+            b.classList.toggle('selected', isSel);
+            b.setAttribute('aria-pressed', String(isSel));
+          });
+          dom.btnStartMission.classList.remove('locked');
+        });
+      });
+
+      // Menu: Base vs Advanced level selection
+      dom.levelBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudioCtx();
+          playSfx('click');
+          state.level = btn.dataset.level;
+          dom.levelBtns.forEach((b) => {
+            const isSel = b === btn;
+            b.classList.toggle('selected', isSel);
+            b.setAttribute('aria-pressed', String(isSel));
+          });
+        });
+      });
+
+      // Menu: number range selector (10 or 20)
+      dom.rangeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudioCtx();
+          playSfx('click');
+          state.maxRange = Number(btn.dataset.range);
+          dom.rangeBtns.forEach((b) => {
+            const isSel = b === btn;
+            b.classList.toggle('selected', isSel);
+            b.setAttribute('aria-pressed', String(isSel));
+          });
+        });
+      });
+
+      // Menu: Welcome voice (1.15x rate)
+      dom.btnWelcomeAudio.addEventListener('click', () => {
+        ensureAudioCtx();
+        playSfx('click');
+        playVoiceClip('voce_benvenuto');
+      });
+
+      dom.menuMascotBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        playSfx('click');
+        dom.menuMascotBtn.classList.remove('mascot-bounce');
+        void dom.menuMascotBtn.offsetWidth;
+        dom.menuMascotBtn.classList.add('mascot-bounce');
+        playVoiceClip('voce_benvenuto');
+      });
+
+      // Menu: Start mission (automatically activates cheerful Tone.js space music)
+      dom.btnStartMission.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (state.mode) {
+          playSfx('select');
+          setMusicEnabled(true);
+        }
+        startMission(false);
+      });
+
+      // Top Home button
+      dom.btnHome.addEventListener('click', () => {
+        playSfx('click');
+        showScreen('menu');
+      });
+
+      // Game: Listen to operation again (identical for ENTRO IL 10 & ENTRO IL 20)
+      dom.btnListenOp.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (!state.currentOp) return;
+        const { a, op, b } = state.currentOp;
+        playOperationSequence(a, op, b);
+      });
+
+      // Game: Toggle UDL Ten-Frames help (Base level)
+      dom.btnToggleHelp.addEventListener('click', () => {
+        playSfx('click');
+        state.showHelp = !state.showHelp;
+        applyHelpVisibility();
+      });
+
+      // Game: Coding arrows & actions
+      dom.arrowBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudioCtx();
+          addDirectionCommand(btn.dataset.dir);
+        });
+      });
+
+      dom.btnClearCode.addEventListener('click', () => {
+        if (state.codingRunning) return;
+        playSfx('click');
+        state.codeSlots = [];
+        renderCodeSlots();
+        updateCodingButtons();
+      });
+
+      dom.btnRunCode.addEventListener('click', () => {
+        ensureAudioCtx();
+        executeCodingSequence();
+      });
+
+      // Victory screen buttons
+      dom.btnPlayAgain.addEventListener('click', () => {
+        ensureAudioCtx();
+        playSfx('select');
+        startMission(true);
+      });
+
+      dom.btnChangeMode.addEventListener('click', () => {
+        playSfx('click');
+        showScreen('menu');
+      });
+
+      /* ================================================================
+         17. BOOTSTRAP
+      ================================================================ */
+      initStars();
+      applyInitialAssets(); // Load mascot/ship immediately with automatic fallback
+      detectAssets();
+    })();
+  </script>
+</body>
+</html>
